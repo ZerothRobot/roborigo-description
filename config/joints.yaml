@@ -1,0 +1,161 @@
+# Origo 关节定义 —— 权威来源
+#
+# 本文件是关节名、顺序、限位、旋转轴的权威来源。
+# 任何仓库不得复制本文件内容。改动走 dev -> PR -> main。
+#
+# 单位：角度为弧度（rad）
+# axis：关节旋转轴（在父连杆坐标系下）
+# ⚠️ 左右腿互为镜像，限位与轴均需独立读取，不得假设对称。
+
+robot: origo
+model_name: origo
+dof: 21
+floating_base: true          # MJCF 中另有 1 个浮动基座关节
+
+# 关节顺序 —— 策略输出维度、观测维度均以此为准
+joints:
+  # ---- 左腿 ----
+  - name: left_thigh_pitch_joint
+    group: leg_left
+    lower: -1.5708
+    upper: 0.7854
+    axis: [0, 1, 0]
+  - name: left_thigh_roll_joint
+    group: leg_left
+    lower: -0.3491
+    upper: 0.7854
+    axis: [1, 0, 0]
+  - name: left_thigh_yaw_joint
+    group: leg_left
+    lower: -0.7854
+    upper: 0.7854
+    axis: [0, 0, 1]
+  - name: left_knee_joint
+    group: leg_left
+    lower: 0.0
+    upper: 1.2217
+    axis: [0, 1, 0]
+  - name: left_ankle_pitch_joint
+    group: leg_left
+    lower: -0.4363
+    upper: 0.4363
+    axis: [0, 1, 0]
+  - name: left_ankle_roll_joint
+    group: leg_left
+    lower: -0.4363
+    upper: 0.4363
+    axis: [1, 0, 0]
+
+  # ---- 右腿（镜像，限位与轴均与左侧不同）----
+  - name: right_thigh_pitch_joint
+    group: leg_right
+    lower: -0.7854
+    upper: 1.5708
+    axis: [0, -1, 0]
+  - name: right_thigh_roll_joint
+    group: leg_right
+    lower: -0.7854
+    upper: 0.3491
+    axis: [1, 0, 0]
+  - name: right_thigh_yaw_joint
+    group: leg_right
+    lower: -0.7854
+    upper: 0.7854
+    axis: [0, 0, 1]
+  - name: right_knee_joint
+    group: leg_right
+    lower: -1.2217
+    upper: 0.0
+    axis: [0, -1, 0]
+  - name: right_ankle_pitch_joint
+    group: leg_right
+    lower: -0.4363
+    upper: 0.4363
+    axis: [0, -1, 0]
+  - name: right_ankle_roll_joint
+    group: leg_right
+    lower: -0.4363
+    upper: 0.4363
+    axis: [1, 0, 0]
+
+  # ---- 躯干 ----
+  - name: torso_joint
+    group: torso
+    lower: -0.7854
+    upper: 0.7854
+    axis: [0, 0, 1]
+
+  # ---- 左臂 ----
+  - name: left_arm_pitch_joint
+    group: arm_left
+    lower: -2.3562
+    upper: 0.7854
+    axis: [0, 1, 0]
+  - name: left_arm_roll_joint
+    group: arm_left
+    lower: 0.0
+    upper: 2.3562
+    axis: [1, 0, 0]
+  - name: left_arm_yaw_joint
+    group: arm_left
+    lower: -1.5708          # 手臂偏航放宽后的权威值
+    upper: 0.7854
+    axis: [0, 0, 1]
+  - name: left_elbow_pitch_joint
+    group: arm_left
+    lower: 0.0
+    upper: 1.5708
+    axis: [0, -1, 0]
+
+  # ---- 右臂（镜像）----
+  - name: right_arm_pitch_joint
+    group: arm_right
+    lower: -0.7854
+    upper: 2.3562
+    axis: [0, -1, 0]
+  - name: right_arm_roll_joint
+    group: arm_right
+    lower: -2.3562
+    upper: 0.0
+    axis: [1, 0, 0]
+  - name: right_arm_yaw_joint
+    group: arm_right
+    lower: -0.7854
+    upper: 1.5708          # 手臂偏航放宽后的权威值
+    axis: [0, 0, 1]
+  - name: right_elbow_pitch_joint
+    group: arm_right
+    lower: -1.5708
+    upper: 0.0
+    axis: [0, 1, 0]
+
+# 初始姿态（站立 keyframe）—— 用于训练 reset 与实机上电姿态
+initial_state:
+  base_position: [0.0, 0.0, 0.40]     # 米
+  joint_positions:
+    left_thigh_pitch_joint: -0.10
+    right_thigh_pitch_joint: 0.10
+    left_knee_joint: 0.30
+    right_knee_joint: -0.30
+    left_ankle_pitch_joint: -0.20
+    right_ankle_pitch_joint: 0.20
+    left_arm_pitch_joint: -0.15
+    right_arm_pitch_joint: 0.15
+    left_arm_roll_joint: 0.05
+    right_arm_roll_joint: -0.05
+    left_elbow_pitch_joint: 0.60
+    right_elbow_pitch_joint: -0.60
+  # 未列出的关节初始位置为 0
+
+# 碰撞配置
+collision:
+  geom_pattern: '.*_collision.*'
+  # 接触维度：踝关节滚转需要 3 维（可承受侧向摩擦），其余为 1 维
+  condim:
+    '^(left|right)_ankle_roll_link_collision_.*$': 3
+    '.*_collision.*': 1
+  friction:
+    '^(left|right)_ankle_roll_link_collision_.*$': [1.0]
+
+# 软限位系数：仿真中实际生效的限位 = 名义限位 × 该系数
+soft_joint_pos_limit_factor: 0.90

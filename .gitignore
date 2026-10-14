@@ -1,0 +1,31 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---- 虚拟环境 ----
+.venv/
+venv/
+
+# ---- 测试 / 检查 ----
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ---- IDE / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ---- 本地生成的目录链接 ----
+# `assets/origo` 在本仓库是真实资产，随 git 提交。
+# 消费方仓库（origo-retarget / origo-rl-mjlab / origo-rl-isaaclab）
+# 由 `make link` 生成同名的 symlink，请在各消费方的 .gitignore 中忽略它。
