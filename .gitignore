@@ -28,4 +28,4 @@ Thumbs.db
 # ---- 本地生成的目录链接 ----
 # `assets/origo` 在本仓库是真实资产，随 git 提交。
 # 消费方仓库（origo-retarget / origo-rl-mjlab / origo-rl-isaaclab）
-# 由 `make link` 生成同名的 symlink，请在各消费方的 .gitignore 中忽略它。
+# 可用本地 `ln -sfn` 生成同名的 symlink，请在各消费方的 .gitignore 中忽略它。
