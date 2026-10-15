@@ -129,9 +129,12 @@ joints:
     upper: 0.0
     axis: [0, 1, 0]
 
-# 初始姿态（站立 keyframe）—— 用于训练 reset 与实机上电姿态
+# 初始姿态（站立）—— 用于训练 reset 与实机上电姿态
+# base_position 取该组关节角下足底恰好贴地的高度：
+#   基座置于原点时整机最低点为 -0.361740 m，故取 0.3617。
+#   （零关节角的贴地高度为 0.3680，即 mjcf 根 body 的 pos。）
 initial_state:
-  base_position: [0.0, 0.0, 0.40]     # 米
+  base_position: [0.0, 0.0, 0.3617]     # 米
   joint_positions:
     left_thigh_pitch_joint: -0.10
     right_thigh_pitch_joint: 0.10

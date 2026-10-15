@@ -73,6 +73,7 @@ origo-description/
 │   ├── urdf/origo.urdf          # 源模型（22 连杆 / 21 关节）
 │   ├── mjcf/origo.xml           # MuJoCo 模型
 │   ├── meshes/                  # 22 个 STL
+│   ├── tools/                   # 资产后处理（USD 摩擦语义覆盖）
 │   └── usd/                     # Isaac Sim / Isaac Lab 资产
 │       ├── config.yaml
 │       └── configuration/       # base / physics / robot / sensor
@@ -91,17 +92,68 @@ origo-description/
 - `urdf` 与 `mjcf` 采用纯名称 `origo.urdf` / `origo.xml`，与 `paths.py` 的解析一致。
 - USD 资产采用统一名称 `origo_body_trainable_fullbody*.usd`。
 
-### 已知差异：USD 的手臂偏航 ROM
+### 根节点放置与场景几何
 
-`usd/` 编码的手臂偏航限位为较窄值（左右 `arm_yaw_joint` 均为 `±0.7854`），
-而 `config/joints.yaml` 与 `urdf` / `mjcf` 采用放宽后的权威值：
+- `mjcf/origo.xml` 的根 body 置于站立高度：`<body name="base_link" pos="0 0 0.368">`。
+  零关节角（腿伸直）时足端接触球的最低点恰好落在 `z = 0`，与 g1 的
+  `<body name="pelvis" pos="0 0 0.793">` 采用同一约定。消费方直接使用模型默认位形时，
+  机器人即为站在地面上的状态；URDF 无世界放置概念，不受此项影响。
+- 机器人描述**不含地面等场景几何**，地面 / 地形由消费方的场景提供。
+- 资产由生成器产出：`origo-rl-isaaclab/source/origo/origo/assets/origo/tools/build_trainable_edu3_nqj13.py`
+  与 `origo-retarget/asset/robot/origo/tools/build_trainable_edu3_nqj13.py`。两份生成器均已同步本节两项约定
+  （以 `ROOT_LINK_NAME` / `ROOT_STAND_HEIGHT` 常量给出根 body 的 `pos`，且不再写入 worldbody 的 `floor`），
+  配套的 `verify_trainable_edu3_nqj13.py` 也新增了对应的世界放置门。
 
-| 关节 | 权威值 | USD 现值 |
-|---|---|---|
-| `left_arm_yaw_joint` | `-1.5708 ~ 0.7854` | `-0.7854 ~ 0.7854` |
-| `right_arm_yaw_joint` | `-0.7854 ~ 1.5708` | `-0.7854 ~ 0.7854` |
+### 三套格式的一致性
 
-**待办**：在具备 Isaac Sim / OpenUSD 的环境重新生成 USD，使三套格式一致。
+`urdf` / `mjcf` / `usd` 的关节顺序、限位与旋转轴一致，取值均以 `config/joints.yaml` 为准；
+USD 由 `usd/config.yaml` 经 IsaacLab 的 `UrdfConverter` 从 `urdf/origo.urdf` 生成，
+关节限位与驱动参数落在 `usd/configuration/origo_body_trainable_fullbody_physics.usd`。
+
+重新生成 USD（需 Isaac Sim 环境），**两步都要做**：
+
+```bash
+# 1) 按 usd/config.yaml 从 URDF 重新转换（相对路径以 usd/ 目录为基准）
+cd assets/origo/usd
+python - <<'PY'
+import yaml
+from isaaclab.app import AppLauncher
+app = AppLauncher({"headless": True}).app
+from isaaclab.sim.converters import UrdfConverter, UrdfConverterCfg
+d = yaml.safe_load(open("config.yaml"))
+jd = d.pop("joint_drive")
+JD = UrdfConverterCfg.JointDriveCfg
+cfg = UrdfConverterCfg(**d, joint_drive=JD(drive_type=jd["drive_type"], target_type=jd["target_type"],
+                                          gains=JD.PDGainsCfg(**jd["gains"])))
+UrdfConverter(cfg)
+app.close()
+PY
+
+# 2) 重新施加实测摩擦覆盖 —— 转换会把它冲掉，缺这一步会静默改变关节摩擦语义
+cd ..
+python tools/patch_usd_friction.py
+```
+
+`tools/patch_usd_friction.py` 把 21 个关节的 `physxJoint:jointFriction` 与驱动器阻尼置 0，
+并写回 `orig:measuredCoulombFrictionNm` / `orig:measuredViscousDampingNmSecPerRad`
+（25 Nm 模组 `0.51 / 0.0432`，10 Nm 模组 `0.146 / 0.0306`）。
+Isaac 侧的旧摩擦字段是无量纲系数，不能填 Nm 数值，故置 0，实测 SI 值由显式执行器施加。
+
+### 接触参数（condim / friction）
+
+- g1 的 xml 未写 `condim` 与 `friction`，即沿用 MuJoCo 默认值（`condim=3`、`friction="1 0.005 0.0001"`）。
+- `mjcf/origo.xml` 显式写出同值，实际效果与 g1 一致。
+- `config/joints.yaml` 的 `collision` 段是**消费方加载时的覆写规则**（`origo-rl-mjlab` 按它把非踝部
+  几何降为 `condim=1`），不是对资产的要求；直接加载 `mjcf` 的消费方得到 MuJoCo 默认值。
+
+### 初始姿态
+
+`config/joints.yaml` 的 `initial_state` 用于训练 reset 与实机上电姿态，其 `base_position`
+取该组关节角下足底恰好贴地的高度 `0.3617`；零关节角（腿伸直）的贴地高度为 `0.3680`，
+即 `mjcf` 根 body 的 `pos`。
+
+URDF 与 MJCF 都不含 keyframe，初始姿态只由 `config/joints.yaml` 定义、经
+`INITIAL_BASE_POSITION` / `INITIAL_JOINT_POSITIONS` 读取，避免同一组数值在两处维护。
 
 ---
 
