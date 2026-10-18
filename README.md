@@ -99,10 +99,10 @@ origo-description/
   `<body name="pelvis" pos="0 0 0.793">` 采用同一约定。消费方直接使用模型默认位形时，
   机器人即为站在地面上的状态；URDF 无世界放置概念，不受此项影响。
 - 机器人描述**不含地面等场景几何**，地面 / 地形由消费方的场景提供。
-- 资产由生成器产出：`origo-rl-isaaclab/source/origo/origo/assets/origo/tools/build_trainable_edu3_nqj13.py`
-  与 `origo-retarget/asset/robot/origo/tools/build_trainable_edu3_nqj13.py`。两份生成器均已同步本节两项约定
+- 资产由生成器产出：`origo-rl-isaaclab/source/origo/origo/assets/origo/tools/build_trainable_origo.py`
+  与 `origo-retarget/asset/robot/origo/tools/build_trainable_origo.py`。两份生成器均已同步本节两项约定
   （以 `ROOT_LINK_NAME` / `ROOT_STAND_HEIGHT` 常量给出根 body 的 `pos`，且不再写入 worldbody 的 `floor`），
-  配套的 `verify_trainable_edu3_nqj13.py` 也新增了对应的世界放置门。
+  配套的 `verify_trainable_origo.py` 也新增了对应的世界放置门。
 
 ### 三套格式的一致性
 
