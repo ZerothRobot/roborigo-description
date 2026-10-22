@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "origo-description"
-version = "0.1.0"
+version = "0.2.0"
 description = "Origo 人形机器人的关节定义、执行器参数与仿真资产"
 readme = "README.md"
 requires-python = ">=3.10"

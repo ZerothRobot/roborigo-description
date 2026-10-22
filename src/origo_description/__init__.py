@@ -25,6 +25,19 @@ from .actuators import (
     get_actuator_group,
     get_gains,
 )
+from .imu import (
+    IMU,
+    IMU_ACCELEROMETER_SENSOR,
+    IMU_GYRO_SENSOR,
+    IMU_MOUNT_POS,
+    IMU_MOUNT_QUAT_WXYZ,
+    IMU_PARENT_LINK,
+    IMU_SITE_NAME,
+    IMU_UPDATE_RATE_HZ,
+    IMU_VELOCIMETER_SENSOR,
+    ImuDef,
+    get_imu,
+)
 from .joints import (
     COLLISION_CFG,
     INITIAL_BASE_POSITION,
@@ -57,7 +70,7 @@ from .paths import (
     require_assets,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
@@ -76,6 +89,18 @@ __all__ = [
     "INITIAL_JOINT_POSITIONS",
     "COLLISION_CFG",
     "SOFT_JOINT_POS_LIMIT_FACTOR",
+    # IMU
+    "ImuDef",
+    "IMU",
+    "IMU_SITE_NAME",
+    "IMU_PARENT_LINK",
+    "IMU_MOUNT_POS",
+    "IMU_MOUNT_QUAT_WXYZ",
+    "IMU_UPDATE_RATE_HZ",
+    "IMU_GYRO_SENSOR",
+    "IMU_VELOCIMETER_SENSOR",
+    "IMU_ACCELEROMETER_SENSOR",
+    "get_imu",
     # 执行器
     "ActuatorGroup",
     "ACTUATOR_GROUPS",

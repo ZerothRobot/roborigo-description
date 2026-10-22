@@ -68,10 +68,11 @@ origo-description/
 ├── pyproject.toml
 ├── config/
 │   ├── joints.yaml              # 关节定义：顺序 / 限位 / 轴 / 零位
-│   └── actuators.yaml           # 执行器参数：增益 / 力矩上限 / 电枢
+│   ├── actuators.yaml           # 执行器参数：增益 / 力矩上限 / 电枢
+│   └── imu.yaml                 # IMU 安装位姿与 sensor 命名
 ├── assets/origo/                # 机器人资产
 │   ├── urdf/origo.urdf          # 源模型（22 连杆 / 21 关节）
-│   ├── mjcf/origo.xml           # MuJoCo 模型
+│   ├── mjcf/origo.xml           # MuJoCo 模型（含 IMU site / sensor）
 │   ├── meshes/                  # 22 个 STL
 │   ├── tools/                   # 资产后处理（USD 摩擦语义覆盖）
 │   └── usd/                     # Isaac Sim / Isaac Lab 资产
@@ -81,7 +82,8 @@ origo-description/
 │   ├── __init__.py              # 公开 API
 │   ├── paths.py                 # 资产路径解析
 │   ├── joints.py                # 关节定义加载
-│   └── actuators.py             # 执行器参数加载
+│   ├── actuators.py             # 执行器参数加载
+│   └── imu.py                   # IMU 安装定义加载
 └── tests/
 ```
 
@@ -109,6 +111,11 @@ origo-description/
 `urdf` / `mjcf` / `usd` 的关节顺序、限位与旋转轴一致，取值均以 `config/joints.yaml` 为准；
 USD 由 `usd/config.yaml` 经 IsaacLab 的 `UrdfConverter` 从 `urdf/origo.urdf` 生成，
 关节限位与驱动参数落在 `usd/configuration/origo_body_trainable_fullbody_physics.usd`。
+
+IMU 不在 URDF 与 USD 中表达：`urdf` 不写 sensor，`usd` 也不携带 IMU prim。
+MuJoCo 侧由 `mjcf` 的 `imu` site 与 `imu_ang_vel` / `imu_lin_vel` / `imu_lin_acc` 提供；
+Isaac Lab 侧由消费方用 `ImuCfg` 挂在 `base_link` 上，offset 取 `config/imu.yaml`。
+因此新增或调整 IMU **不需要重新转换 USD**。
 
 重新生成 USD（需 Isaac Sim 环境），**两步都要做**：
 
@@ -155,6 +162,38 @@ Isaac 侧的旧摩擦字段是无量纲系数，不能填 Nm 数值，故置 0�
 URDF 与 MJCF 都不含 keyframe，初始姿态只由 `config/joints.yaml` 定义、经
 `INITIAL_BASE_POSITION` / `INITIAL_JOINT_POSITIONS` 读取，避免同一组数值在两处维护。
 
+### IMU 定义
+
+`config/imu.yaml` 是 IMU 安装位姿与 sensor 命名的唯一来源：
+
+| 项 | 值 |
+|---|---|
+| site | `imu` |
+| 父连杆 | `base_link` |
+| `pos` | `[0, 0, 0]`（**待实测**） |
+| `quat_wxyz` | `[1, 0, 0, 0]`（**待实测**） |
+| 更新率 | 200 Hz |
+| 传感器 | `imu_ang_vel` / `imu_lin_vel` / `imu_lin_acc` |
+
+`mjcf/origo.xml` 在 `base_link` 下写入 `<site name="imu">`，并在 `<sensor>` 中定义上述三个 sensor。
+`pos` / `quat_wxyz` 当前取基座原点与单位姿态，与 `origo-deploy` 的现有假设一致；
+实测后改 `config/imu.yaml`，并同步两份 `build_trainable_origo.py` 的 `IMU_*` 常量，
+再重新生成 MJCF。
+
+- `imu_ang_vel`：IMU 体系角速度，供策略的 `base_ang_vel` 使用。
+- `imu_lin_vel`：仿真线速度，仅供 critic 或仿真验证；真实 IMU 不可测。
+- `imu_lin_acc`：IMU 体系 proper acceleration；当前策略未使用。
+
+Isaac Lab 侧不把 IMU 写进 USD，而是用 `ImuCfg` 挂在 `base_link`，offset 取 `config/imu.yaml`；
+USD 仍由 URDF 转换得到，不需要为 IMU 重新生成。
+
+部署侧 `origo-deploy` 另有观测/标定层约定：gyro 可经 0/20/40 ms 一阶低通，quaternion 可施加
+pitch/roll 常值偏置。这些不属于资产描述，不应写入 `imu.yaml`；训练侧若要与某个部署模型
+对齐，需在观测层单独复现。
+
+> 当前 `origo-rl-isaaclab` 的 `build_trainable_origo.py` 已同步 IMU site/sensor；
+> `origo-retarget` 的生成器尚未同步，使用前需按本节补齐 `IMU_*` 常量。
+
 ---
 
 ## 使用方式
@@ -197,6 +236,22 @@ for group in ACTUATOR_GROUPS:
 
 # 动作缩放（将策略输出映射为位置增量）
 scale = get_action_scale("left_knee_joint")
+```
+
+### 读取 IMU 定义
+
+```python
+from origo_description import (
+    IMU_SITE_NAME, IMU_MOUNT_POS, IMU_MOUNT_QUAT_WXYZ,
+    IMU_GYRO_SENSOR, IMU_VELOCIMETER_SENSOR, IMU_ACCELEROMETER_SENSOR,
+)
+
+IMU_SITE_NAME            # "imu"
+IMU_MOUNT_POS            # (0.0, 0.0, 0.0)，待实测
+IMU_MOUNT_QUAT_WXYZ      # (1.0, 0.0, 0.0, 0.0)，待实测
+IMU_GYRO_SENSOR          # "imu_ang_vel"
+IMU_VELOCIMETER_SENSOR   # "imu_lin_vel"
+IMU_ACCELEROMETER_SENSOR # "imu_lin_acc"
 ```
 
 ### 资产路径

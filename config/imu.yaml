@@ -1,0 +1,27 @@
+# Origo IMU 安装定义 —— 唯一来源
+#
+# 本文件定义 IMU 相对父连杆的安装位姿，以及 MJCF 中 IMU sensor 的命名。
+# 任何仓库不得复制本文件内容；生成器与消费方均从此处读取。
+#
+# 单位：位置为米，姿态为四元数 wxyz，频率为 Hz。
+#
+# ⚠️ pos 与 quat_wxyz 目前为占位值，尚未实测：
+#    当前取 base_link 原点与单位姿态，与 origo-deploy 现有假设一致
+#    （IMU 轴向与 base_link 对齐）。实测后改本文件，并同步两份
+#    build_trainable_origo.py 的 IMU_* 常量，再重新生成 MJCF。
+#
+# 命名沿用 Unitree 的约定：
+#   gyro          -> imu_ang_vel
+#   velocimeter   -> imu_lin_vel   （仿真线速度，仅供 critic / 仿真验证）
+#   accelerometer -> imu_lin_acc
+
+imu:
+  name: imu
+  parent_link: base_link
+  pos: [0.0, 0.0, 0.0]
+  quat_wxyz: [1.0, 0.0, 0.0, 0.0]
+  update_rate_hz: 200.0
+  sensors:
+    gyro: imu_ang_vel
+    velocimeter: imu_lin_vel
+    accelerometer: imu_lin_acc
