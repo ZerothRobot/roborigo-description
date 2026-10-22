@@ -1,69 +1,127 @@
 # Origo 执行器参数 —— 权威来源
 #
-# 本文件定义模块化关节模组的增益、力矩上限与动作缩放。
-# 参数按【关节组】组织，用正则匹配关节名。
-#
-# 参数含义：
-#   stiffness     位置增益 kp
-#   damping       速度增益 kd
-#   effort_limit  力矩上限 [N·m]
-#   armature      电枢惯量（用于仿真中的电机惯量补偿）
-#   action_scale  动作缩放：策略输出 × action_scale = 目标位置增量 [rad]
-#
-# ⚠️ 这些数值直接决定策略能否从仿真迁移到实机。
-#    修改前必须做系统辨识（sysID）验证，不得凭手感调整。
+# 关节模组型号按实际装机映射：四个 thigh_pitch/knee 关节使用 25 Nm 模组，其余关节使用 10 Nm 模组。
+# effort_limit 为单模组峰值力矩，写入 URDF；effort_limit_sim 为仿真力矩上限，
+# 当前与硬件峰值一致，避免训练使用高于实机的力矩。
+# velocity_limit 按手册额定负载转速 120 rpm × 2π/60 换算为输出轴 rad/s；
+# 峰值负载转速 100 rpm 是峰值扭矩工况，不作为额定限速。
+# armature、增益和摩擦参数保留现有仿真/系统辨识值，不由电机峰值规格推导。
+# action_scale 保持既有部署契约，不随 effort_limit_sim 收紧而重算；收紧后策略需重训。
 
 robot: origo
 
+motor_specs:
+  10Nm:
+    source: ../../origo-hardware/元点电机底层控制_20260823/10N.m关节模组使用说明书(单个模组盒装).pdf
+    rated_torque_nm: 3.75
+    peak_torque_nm: 10.0
+    no_load_speed_rpm: 235.0
+    rated_load_speed_rpm: 120.0
+    peak_load_speed_rpm: 100.0
+    gear_ratio: 36.0
+    no_load_current_a: 0.24
+    rated_phase_current_arms: 2.0
+    peak_phase_current_arms: 5.5
+    rated_output_power_w: 47.0
+    peak_output_power_w: 104.7
+    encoder: 双磁性角度传感器
+    poles: 10
+    rated_voltage_v: 48.0
+    voltage_range_v: [18.0, 60.0]
+    line_resistance_ohm: 2.2
+    line_inductance_h: 0.000275
+    torque_constant_nm_per_arms: 1.61
+    torque_constant_nm_per_a: 1.14
+    back_emf_constant_vrms_per_rpm: 0.1395
+    speed_tolerance_fraction: 0.10
+  25Nm:
+    source: ../../origo-hardware/元点电机底层控制_20260823/25N.m关节模组使用说明书(单个模组盒装).pdf
+    rated_torque_nm: 7.0
+    peak_torque_nm: 25.0
+    no_load_speed_rpm: 174.0
+    rated_load_speed_rpm: 120.0
+    peak_load_speed_rpm: 100.0
+    gear_ratio: 36.0
+    no_load_current_a: 0.43
+    rated_bus_current_a: 2.73
+    rated_phase_current_arms: 2.52
+    peak_phase_current_arms: 9.76
+    rated_output_power_w: 88.0
+    peak_output_power_w: 261.8
+    rated_efficiency: 0.671
+    encoder: 双磁性角度传感器
+    poles: 14
+    rated_voltage_v: 48.0
+    voltage_range_v: [18.0, 60.0]
+    line_resistance_ohm: 0.53
+    line_inductance_h: 0.000198
+    torque_constant_nm_per_arms: 2.81
+    torque_constant_nm_per_a_peak: 1.99
+    back_emf_constant_vrms_per_rpm: 0.1944
+    speed_tolerance_fraction: 0.10
+
 actuator_groups:
-  # ---- 大腿俯仰 + 膝关节：主要承力，增益与力矩上限最高 ----
   - name: leg
+    motor_model: 25Nm
     patterns:
       - '.*_thigh_pitch_joint'
       - '.*_knee_joint'
     stiffness: 100.0
     damping: 3.0
-    effort_limit: 50.0
+    effort_limit: 25.0
+    effort_limit_sim: 25.0
+    velocity_limit: 12.5663706144
     armature: 0.02649
+    coulomb_friction_nm: 0.51
+    viscous_damping_nm_s_per_rad: 0.0432
     action_scale: 0.125
 
-  # ---- 大腿侧摆/偏航 + 躯干：侧向稳定 ----
   - name: lateral
+    motor_model: 10Nm
     patterns:
       - '.*_thigh_roll_joint'
       - '.*_thigh_yaw_joint'
       - 'torso_joint'
     stiffness: 80.0
     damping: 2.5
-    effort_limit: 20.0
+    effort_limit: 10.0
+    effort_limit_sim: 10.0
+    velocity_limit: 12.5663706144
     armature: 0.0067367
+    coulomb_friction_nm: 0.146
+    viscous_damping_nm_s_per_rad: 0.0306
     action_scale: 0.0625
 
-  # ---- 踝关节：需要较大动作范围，故 action_scale 最大 ----
   - name: ankle
+    motor_model: 10Nm
     patterns:
       - '.*_ankle_pitch_joint'
       - '.*_ankle_roll_joint'
     stiffness: 40.0
     damping: 1.5
-    effort_limit: 40.0
+    effort_limit: 10.0
+    effort_limit_sim: 10.0
+    velocity_limit: 12.5663706144
     armature: 0.0067367
+    coulomb_friction_nm: 0.146
+    viscous_damping_nm_s_per_rad: 0.0306
     action_scale: 0.25
 
-  # ---- 手臂：不承重，增益与力矩上限最低 ----
   - name: arm
+    motor_model: 10Nm
     patterns:
       - '.*_arm_.*_joint'
       - '.*_elbow_pitch_joint'
     stiffness: 30.0
     damping: 1.2
     effort_limit: 10.0
+    effort_limit_sim: 10.0
+    velocity_limit: 12.5663706144
     armature: 0.0067367
-    action_scale: 0.0833333   # = 1/12
+    coulomb_friction_nm: 0.146
+    viscous_damping_nm_s_per_rad: 0.0306
+    action_scale: 0.0833333
 
-# 硬件备注（供硬件与部署仓库参考）
 hardware_notes:
   module_type: 模块化关节模组
-  rated_torque_nm: 50.0        # 标称，待第三方实测确认
-  torque_sensors: true         # 模组内置温度传感器
-  control_interface: position  # 位置指令 + 闭环控制
+  control_interface: position

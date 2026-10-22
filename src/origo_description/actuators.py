@@ -24,9 +24,18 @@ __all__ = [
     "get_actuator_group",
     "get_gains",
     "get_action_scale",
+    "get_velocity_limit",
+    "get_effort_limit",
+    "get_sim_effort_limit",
+    "get_motor_model",
     "ACTION_SCALE",
     "ACTION_SCALE_BY_JOINT",
+    "VELOCITY_LIMIT_BY_JOINT",
+    "EFFORT_LIMIT_BY_JOINT",
+    "SIM_EFFORT_LIMIT_BY_JOINT",
+    "MOTOR_MODEL_BY_JOINT",
     "HARDWARE_NOTES",
+    "MOTOR_SPECS",
 ]
 
 
@@ -39,8 +48,11 @@ class ActuatorGroup:
     stiffness: float
     damping: float
     effort_limit: float
+    effort_limit_sim: float
+    velocity_limit: float
     armature: float
     action_scale: float
+    motor_model: str
 
     def matches(self, joint_name: str) -> bool:
         """判断某关节是否属于本组。"""
@@ -62,8 +74,11 @@ def _groups() -> tuple[ActuatorGroup, ...]:
             stiffness=float(g["stiffness"]),
             damping=float(g["damping"]),
             effort_limit=float(g["effort_limit"]),
+            effort_limit_sim=float(g["effort_limit_sim"]),
+            velocity_limit=float(g["velocity_limit"]),
             armature=float(g["armature"]),
             action_scale=float(g["action_scale"]),
+            motor_model=str(g["motor_model"]),
         )
         for g in _load()["actuator_groups"]
     )
@@ -73,6 +88,7 @@ ACTUATOR_GROUPS: tuple[ActuatorGroup, ...] = _groups()
 """全部执行器组。"""
 
 HARDWARE_NOTES: dict[str, Any] = dict(_load().get("hardware_notes") or {})
+MOTOR_SPECS: dict[str, Any] = dict(_load().get("motor_specs") or {})
 """硬件备注，供硬件与部署仓库参考。"""
 
 
@@ -112,6 +128,26 @@ def get_gains(joint_name: str) -> tuple[float, float]:
     return (g.stiffness, g.damping)
 
 
+def get_effort_limit(joint_name: str) -> float:
+    """返回单个关节模组的峰值力矩限制，单位为牛米。"""
+    return get_actuator_group(joint_name).effort_limit
+
+
+def get_sim_effort_limit(joint_name: str) -> float:
+    """返回仿真力矩上限，单位为牛米；当前与硬件峰值一致。"""
+    return get_actuator_group(joint_name).effort_limit_sim
+
+
+def get_velocity_limit(joint_name: str) -> float:
+    """返回关节输出轴速度上限，单位为弧度每秒。"""
+    return get_actuator_group(joint_name).velocity_limit
+
+
+def get_motor_model(joint_name: str) -> str:
+    """返回关节所用的模组型号。"""
+    return get_actuator_group(joint_name).motor_model
+
+
 def get_action_scale(joint_name: str) -> float:
     """返回关节的动作缩放系数。
 
@@ -128,4 +164,20 @@ ACTION_SCALE: dict[str, float] = {
 # 关节名 → action_scale，逐一展开，便于直接查表
 ACTION_SCALE_BY_JOINT: dict[str, float] = {
     joint: get_action_scale(joint) for joint in JOINT_NAMES
+}
+
+VELOCITY_LIMIT_BY_JOINT: dict[str, float] = {
+    joint: get_velocity_limit(joint) for joint in JOINT_NAMES
+}
+
+EFFORT_LIMIT_BY_JOINT: dict[str, float] = {
+    joint: get_effort_limit(joint) for joint in JOINT_NAMES
+}
+
+SIM_EFFORT_LIMIT_BY_JOINT: dict[str, float] = {
+    joint: get_sim_effort_limit(joint) for joint in JOINT_NAMES
+}
+
+MOTOR_MODEL_BY_JOINT: dict[str, str] = {
+    joint: get_motor_model(joint) for joint in JOINT_NAMES
 }

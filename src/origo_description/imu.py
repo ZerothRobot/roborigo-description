@@ -20,6 +20,7 @@ __all__ = [
     "IMU_MOUNT_POS",
     "IMU_MOUNT_QUAT_WXYZ",
     "IMU_UPDATE_RATE_HZ",
+    "IMU_QUATERNION_SENSOR",
     "IMU_GYRO_SENSOR",
     "IMU_VELOCIMETER_SENSOR",
     "IMU_ACCELEROMETER_SENSOR",
@@ -40,6 +41,7 @@ class ImuDef:
     pos: tuple[float, float, float]
     quat_wxyz: tuple[float, float, float, float]
     update_rate_hz: float
+    quaternion_sensor: str
     gyro_sensor: str
     velocimeter_sensor: str
     accelerometer_sensor: str
@@ -69,6 +71,7 @@ def _load() -> ImuDef:
         pos=_vec3(imu["pos"], "pos"),
         quat_wxyz=_vec4(imu["quat_wxyz"], "quat_wxyz"),
         update_rate_hz=float(imu["update_rate_hz"]),
+        quaternion_sensor=str(sensors["quaternion"]),
         gyro_sensor=str(sensors["gyro"]),
         velocimeter_sensor=str(sensors["velocimeter"]),
         accelerometer_sensor=str(sensors["accelerometer"]),
@@ -81,6 +84,7 @@ IMU_PARENT_LINK = IMU.parent_link
 IMU_MOUNT_POS = IMU.pos
 IMU_MOUNT_QUAT_WXYZ = IMU.quat_wxyz
 IMU_UPDATE_RATE_HZ = IMU.update_rate_hz
+IMU_QUATERNION_SENSOR = IMU.quaternion_sensor
 IMU_GYRO_SENSOR = IMU.gyro_sensor
 IMU_VELOCIMETER_SENSOR = IMU.velocimeter_sensor
 IMU_ACCELEROMETER_SENSOR = IMU.accelerometer_sensor

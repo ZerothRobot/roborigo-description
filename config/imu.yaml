@@ -5,10 +5,8 @@
 #
 # 单位：位置为米，姿态为四元数 wxyz，频率为 Hz。
 #
-# ⚠️ pos 与 quat_wxyz 目前为占位值，尚未实测：
-#    当前取 base_link 原点与单位姿态，与 origo-deploy 现有假设一致
-#    （IMU 轴向与 base_link 对齐）。实测后改本文件，并同步两份
-#    build_trainable_origo.py 的 IMU_* 常量，再重新生成 MJCF。
+# 当前按 URDF base_link 的惯性原点处理，姿态与 base_link 对齐。
+# 该位置是机器人描述中的质心位置约定，不等同于真实传感器安装实测值。
 #
 # 命名沿用 Unitree 的约定：
 #   gyro          -> imu_ang_vel
@@ -18,10 +16,11 @@
 imu:
   name: imu
   parent_link: base_link
-  pos: [0.0, 0.0, 0.0]
+  pos: [0.00760964037396047, -0.00000738329555537154, 0.0345123249482792]
   quat_wxyz: [1.0, 0.0, 0.0, 0.0]
   update_rate_hz: 200.0
   sensors:
+    quaternion: imu_quat
     gyro: imu_ang_vel
     velocimeter: imu_lin_vel
     accelerometer: imu_lin_acc

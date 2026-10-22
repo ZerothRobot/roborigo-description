@@ -29,9 +29,22 @@
 |---|---|
 | 自由度 | **21**（12 腿 + 1 躯干 + 8 臂） |
 | 关节类型 | 全部为铰链关节（hinge），另有 1 个浮动基座 |
-| 执行器 | 模块化关节模组，分 4 组参数 |
+| 执行器 | 4 个 25 Nm 峰值模组、17 个 10 Nm 峰值模组，按 4 组参数配置 |
 | 关节命名 | `<side>_<link>_<joint>`，如 `left_thigh_pitch_joint` |
 | 资产格式 | URDF（源）/ MJCF（MuJoCo）/ USD（Isaac） |
+
+### 电机映射与限制
+
+| 模组 | 装机关节 | 峰值扭矩 |
+|---|---|---:|
+| 25 Nm | `left_thigh_pitch_joint`、`left_knee_joint`、`right_thigh_pitch_joint`、`right_knee_joint` | 25 Nm |
+| 10 Nm | 其余 17 个关节 | 10 Nm |
+
+`effort_limit` 表示单个关节模组的手册峰值扭矩，写入 URDF 并供硬件接口读取。
+`effort_limit_sim` 为仿真力矩上限，当前与 `effort_limit` 一致（4 个 25 Nm、17 个 10 Nm），
+避免训练使用高于实机的力矩；旧 50/20/40 Nm 仿真探针值已移除。
+手册额定负载转速为 120 rpm，`velocity_limit` 统一按该值换算为 `12.5663706144 rad/s`。
+`action_scale` 保持既有部署契约；收紧力矩上限后，受影响策略需要重训。
 
 ### 自由度分布
 
@@ -74,7 +87,7 @@ origo-description/
 │   ├── urdf/origo.urdf          # 源模型（22 连杆 / 21 关节）
 │   ├── mjcf/origo.xml           # MuJoCo 模型（含 IMU site / sensor）
 │   ├── meshes/                  # 22 个 STL
-│   ├── tools/                   # 资产后处理（USD 摩擦语义覆盖）
+│   ├── tools/                   # 资产后处理（USD 执行器限制 / 摩擦覆盖）
 │   └── usd/                     # Isaac Sim / Isaac Lab 资产
 │       ├── config.yaml
 │       └── configuration/       # base / physics / robot / sensor
@@ -102,9 +115,8 @@ origo-description/
   机器人即为站在地面上的状态；URDF 无世界放置概念，不受此项影响。
 - 机器人描述**不含地面等场景几何**，地面 / 地形由消费方的场景提供。
 - 资产由生成器产出：`origo-rl-isaaclab/source/origo/origo/assets/origo/tools/build_trainable_origo.py`
-  与 `origo-retarget/asset/robot/origo/tools/build_trainable_origo.py`。两份生成器均已同步本节两项约定
-  （以 `ROOT_LINK_NAME` / `ROOT_STAND_HEIGHT` 常量给出根 body 的 `pos`，且不再写入 worldbody 的 `floor`），
-  配套的 `verify_trainable_origo.py` 也新增了对应的世界放置门。
+  与 `origo-retarget/asset/robot/origo/tools/build_trainable_origo.py`。生成器从本仓库配置读取关节、
+  执行器、初始状态、根站立高度和 IMU 定义；配套验证器检查 URDF/MJCF 与 manifest。
 
 ### 三套格式的一致性
 
@@ -136,12 +148,14 @@ UrdfConverter(cfg)
 app.close()
 PY
 
-# 2) 重新施加实测摩擦覆盖 —— 转换会把它冲掉，缺这一步会静默改变关节摩擦语义
+# 2) 重新施加执行器限制与实测摩擦覆盖 —— 转换会把它冲掉
 cd ..
 python tools/patch_usd_friction.py
 ```
 
-`tools/patch_usd_friction.py` 把 21 个关节的 `physxJoint:jointFriction` 与驱动器阻尼置 0，
+`tools/patch_usd_friction.py` 把 21 个关节的 `drive:angular:physics:maxForce` 写为硬件
+`effort_limit`（四个 25 Nm 关节 25，其余 10），`physxJoint:maxJointVelocity` 写为
+`velocity_limit`（12.5663706144 rad/s）；同时把 `physxJoint:jointFriction` 与驱动器阻尼置 0，
 并写回 `orig:measuredCoulombFrictionNm` / `orig:measuredViscousDampingNmSecPerRad`
 （25 Nm 模组 `0.51 / 0.0432`，10 Nm 模组 `0.146 / 0.0306`）。
 Isaac 侧的旧摩擦字段是无量纲系数，不能填 Nm 数值，故置 0，实测 SI 值由显式执行器施加。
@@ -170,15 +184,14 @@ URDF 与 MJCF 都不含 keyframe，初始姿态只由 `config/joints.yaml` 定�
 |---|---|
 | site | `imu` |
 | 父连杆 | `base_link` |
-| `pos` | `[0, 0, 0]`（**待实测**） |
-| `quat_wxyz` | `[1, 0, 0, 0]`（**待实测**） |
+| `pos` | `[0.00760964037396047, -0.00000738329555537154, 0.0345123249482792]`（取 URDF `base_link` 惯性原点） |
+| `quat_wxyz` | `[1, 0, 0, 0]`（IMU 坐标系与 `base_link` 对齐） |
 | 更新率 | 200 Hz |
 | 传感器 | `imu_ang_vel` / `imu_lin_vel` / `imu_lin_acc` |
 
-`mjcf/origo.xml` 在 `base_link` 下写入 `<site name="imu">`，并在 `<sensor>` 中定义上述三个 sensor。
-`pos` / `quat_wxyz` 当前取基座原点与单位姿态，与 `origo-deploy` 的现有假设一致；
-实测后改 `config/imu.yaml`，并同步两份 `build_trainable_origo.py` 的 `IMU_*` 常量，
-再重新生成 MJCF。
+`mjcf/origo.xml` 在 `base_link` 下写入 `<site name="imu">`，并在 `<sensor>` 中定义
+`imu_quat`、`imu_ang_vel`、`imu_lin_vel` 和 `imu_lin_acc`。位置采用 URDF `base_link`
+惯性原点这一工程约定，不表示传感器安装位置已经实测。
 
 - `imu_ang_vel`：IMU 体系角速度，供策略的 `base_ang_vel` 使用。
 - `imu_lin_vel`：仿真线速度，仅供 critic 或仿真验证；真实 IMU 不可测。
@@ -191,8 +204,8 @@ USD 仍由 URDF 转换得到，不需要为 IMU 重新生成。
 pitch/roll 常值偏置。这些不属于资产描述，不应写入 `imu.yaml`；训练侧若要与某个部署模型
 对齐，需在观测层单独复现。
 
-> 当前 `origo-rl-isaaclab` 的 `build_trainable_origo.py` 已同步 IMU site/sensor；
-> `origo-retarget` 的生成器尚未同步，使用前需按本节补齐 `IMU_*` 常量。
+`origo-retarget` 与 `origo-rl-isaaclab` 的资产生成器从 `config/imu.yaml` 读取同一安装定义；
+`origo-pipeline` 的一致性检查会核对 site 位姿和 `framequat`、陀螺仪、速度计、加速度计名称。
 
 ---
 
@@ -232,10 +245,17 @@ axis = get_joint_axis("right_thigh_pitch_joint")   # [0, -1, 0]
 from origo_description import ACTUATOR_GROUPS, get_action_scale
 
 for group in ACTUATOR_GROUPS:
-    print(group.name, group.stiffness, group.damping, group.effort_limit)
+    print(group.name, group.motor_model, group.stiffness, group.damping, group.effort_limit)
 
 # 动作缩放（将策略输出映射为位置增量）
 scale = get_action_scale("left_knee_joint")
+
+# 硬件力矩与仿真力矩上限当前一致，分别读取便于一致性检查。
+from origo_description import get_effort_limit, get_sim_effort_limit, get_velocity_limit
+get_effort_limit("left_knee_joint")        # 25.0 Nm
+get_effort_limit("left_ankle_pitch_joint") # 10.0 Nm
+get_sim_effort_limit("left_ankle_pitch_joint") # 10.0 Nm
+get_velocity_limit("left_knee_joint")      # 12.5663706144 rad/s
 ```
 
 ### 读取 IMU 定义
@@ -243,12 +263,14 @@ scale = get_action_scale("left_knee_joint")
 ```python
 from origo_description import (
     IMU_SITE_NAME, IMU_MOUNT_POS, IMU_MOUNT_QUAT_WXYZ,
-    IMU_GYRO_SENSOR, IMU_VELOCIMETER_SENSOR, IMU_ACCELEROMETER_SENSOR,
+    IMU_QUATERNION_SENSOR, IMU_GYRO_SENSOR,
+    IMU_VELOCIMETER_SENSOR, IMU_ACCELEROMETER_SENSOR,
 )
 
 IMU_SITE_NAME            # "imu"
-IMU_MOUNT_POS            # (0.0, 0.0, 0.0)，待实测
-IMU_MOUNT_QUAT_WXYZ      # (1.0, 0.0, 0.0, 0.0)，待实测
+IMU_MOUNT_POS            # URDF base_link 惯性原点
+IMU_MOUNT_QUAT_WXYZ      # (1.0, 0.0, 0.0, 0.0)
+IMU_QUATERNION_SENSOR    # "imu_quat"
 IMU_GYRO_SENSOR          # "imu_ang_vel"
 IMU_VELOCIMETER_SENSOR   # "imu_lin_vel"
 IMU_ACCELEROMETER_SENSOR # "imu_lin_acc"

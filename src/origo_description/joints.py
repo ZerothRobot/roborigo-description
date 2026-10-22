@@ -30,6 +30,7 @@ __all__ = [
     "INITIAL_JOINT_POSITIONS",
     "COLLISION_CFG",
     "SOFT_JOINT_POS_LIMIT_FACTOR",
+    "ROOT_STAND_HEIGHT",
     "limb_joints",
 ]
 
@@ -144,3 +145,7 @@ COLLISION_CFG: dict[str, Any] = dict(_load()["collision"])
 
 SOFT_JOINT_POS_LIMIT_FACTOR: float = float(_load()["soft_joint_pos_limit_factor"])
 """软限位系数：仿真中生效的限位 = 名义限位 × 本系数。"""
+
+
+ROOT_STAND_HEIGHT: float = float(_load().get("root_stand_height", 0.368))
+"""零关节角下 MJCF 根 body 的站立高度，单位米。"""
