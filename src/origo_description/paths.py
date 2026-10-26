@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 __all__ = [
@@ -13,6 +14,7 @@ __all__ = [
     "REPO_ROOT",
     "CONFIG_DIR",
     "ASSET_ROOT",
+    "ROBOT_NAME",
     "ASSET_NAME",
     "asset_root",
     "config_dir",
@@ -27,7 +29,13 @@ __all__ = [
 PACKAGE_ROOT: Path = Path(__file__).resolve().parent
 REPO_ROOT: Path = PACKAGE_ROOT.parent.parent
 
-ASSET_NAME: str = "origo"
+# 机器人变体。默认 origo（V1）；设置 ORIGO_ROBOT=origo_v2 可切换到 V2。
+# 选型在导入时完成，消费方须在 import origo_description 之前设置环境变量。
+ROBOT_NAME: str = os.environ.get("ORIGO_ROBOT", "origo")
+if not re.fullmatch(r"[A-Za-z0-9_]+", ROBOT_NAME):
+    raise ValueError(f"ORIGO_ROBOT 只允许字母、数字与下划线：{ROBOT_NAME!r}")
+
+ASSET_NAME: str = ROBOT_NAME
 
 # 配置目录：优先使用打包进 wheel 的副本，回退到仓库内的 config/
 _PACKAGED_CONFIG = PACKAGE_ROOT / "config"
@@ -50,13 +58,16 @@ def config_dir() -> Path:
 def get_config_path(name: str) -> Path:
     """按文件名获取配置文件路径。
 
+    优先返回机器人变体目录 ``config/<ROBOT_NAME>/<name>``，
+    不存在时回退到共享配置 ``config/<name>``。
     例：``get_config_path("joints.yaml")``
     """
-    path = CONFIG_DIR / name
+    override = CONFIG_DIR / ROBOT_NAME / name
+    path = override if override.is_file() else CONFIG_DIR / name
     if not path.is_file():
         raise FileNotFoundError(
             f"配置文件不存在：{path}\n"
-            f"（配置目录：{CONFIG_DIR}）"
+            f"（配置目录：{CONFIG_DIR}，机器人：{ROBOT_NAME}）"
         )
     return path
 

@@ -46,6 +46,18 @@
 手册额定负载转速为 120 rpm，`velocity_limit` 统一按该值换算为 `12.5663706144 rad/s`。
 `action_scale` 保持既有部署契约；收紧力矩上限后，受影响策略需要重训。
 
+### V2 变体
+
+`origo_v2` 与 V1 的关节拓扑、连杆几何、IMU 安装一致，仅更换执行器模组：
+
+| 执行器组 | 关节数 | V1 模组 | V2 模组 | V2 峰值扭矩 |
+|---|---|---:|---:|---:|
+| `leg`（`thigh_pitch` / `knee`） | 4 | 25 Nm | 55 Nm | 55 Nm |
+| 其余关节 | 17 | 10 Nm | 25 Nm | 25 Nm |
+
+V2 的 55 Nm 关节暂用 25 Nm 的惯量与摩擦辨识值，需在实机系统辨识后更新。
+选择方式见「使用方式 · 选择机器人变体」。
+
 ### 自由度分布
 
 | 部位 | 数量 | 关节 |
@@ -80,10 +92,12 @@ origo-description/
 ├── README.md
 ├── pyproject.toml
 ├── config/
-│   ├── joints.yaml              # 关节定义：顺序 / 限位 / 轴 / 零位
-│   ├── actuators.yaml           # 执行器参数：增益 / 力矩上限 / 电枢
-│   └── imu.yaml                 # IMU 安装位姿与 sensor 命名
-├── assets/origo/                # 机器人资产
+│   ├── joints.yaml              # 关节定义：顺序 / 限位 / 轴 / 零位（V1、V2 共享）
+│   ├── actuators.yaml           # V1 执行器参数：增益 / 力矩上限 / 电枢
+│   ├── imu.yaml                 # IMU 安装位姿与 sensor 命名（V1、V2 共享）
+│   └── origo_v2/
+│       └── actuators.yaml       # V2 执行器参数：55 Nm / 25 Nm 模组
+├── assets/origo/                # V1 机器人资产
 │   ├── urdf/origo.urdf          # 源模型（22 连杆 / 21 关节）
 │   ├── mjcf/origo.xml           # MuJoCo 模型（含 IMU site / sensor）
 │   ├── meshes/                  # 22 个 STL
@@ -91,21 +105,27 @@ origo-description/
 │   └── usd/                     # Isaac Sim / Isaac Lab 资产
 │       ├── config.yaml
 │       └── configuration/       # base / physics / robot / sensor
+├── assets/origo_v2/             # V2 机器人资产（无 USD）
+│   ├── urdf/origo_v2.urdf
+│   ├── mjcf/origo_v2.xml
+│   └── meshes/                  # 与 V1 相同的 22 个 STL
 ├── src/origo_description/
 │   ├── __init__.py              # 公开 API
-│   ├── paths.py                 # 资产路径解析
+│   ├── paths.py                 # 资产路径解析与机器人变体选择
 │   ├── joints.py                # 关节定义加载
 │   ├── actuators.py             # 执行器参数加载
 │   └── imu.py                   # IMU 安装定义加载
 └── tests/
 ```
 
-> **当前状态**：资产位于 `assets/origo/`，参数与关节定义固化于 `config/` 与 `src/`。
+> **当前状态**：V1 资产位于 `assets/origo/`，V2 资产位于 `assets/origo_v2/`；
+> 参数与关节定义固化于 `config/` 与 `src/`。
 
 ### 资产命名
 
-- `urdf` 与 `mjcf` 采用纯名称 `origo.urdf` / `origo.xml`，与 `paths.py` 的解析一致。
-- USD 资产采用统一名称 `origo_body_trainable_fullbody*.usd`。
+- `urdf` 与 `mjcf` 采用纯名称 `origo.urdf` / `origo.xml`，V2 为 `origo_v2.urdf` / `origo_v2.xml`，
+  与 `paths.py` 按 `ASSET_NAME` 的解析一致。
+- USD 资产采用统一名称 `origo_body_trainable_fullbody*.usd`，V2 暂未生成 USD。
 
 ### 根节点放置与场景几何
 
@@ -117,12 +137,14 @@ origo-description/
 - 资产由生成器产出：`origo-rl-isaaclab/source/origo/origo/assets/origo/tools/build_trainable_origo.py`
   与 `origo-retarget/asset/robot/origo/tools/build_trainable_origo.py`。生成器从本仓库配置读取关节、
   执行器、初始状态、根站立高度和 IMU 定义；配套验证器检查 URDF/MJCF 与 manifest。
+  上述生成器当前只处理 V1；V2 资产按 `config/origo_v2/actuators.yaml` 的模组差异由 V1 改写，尚未接入生成器。
 
 ### 三套格式的一致性
 
 `urdf` / `mjcf` / `usd` 的关节顺序、限位与旋转轴一致，取值均以 `config/joints.yaml` 为准；
 USD 由 `usd/config.yaml` 经 IsaacLab 的 `UrdfConverter` 从 `urdf/origo.urdf` 生成，
 关节限位与驱动参数落在 `usd/configuration/origo_body_trainable_fullbody_physics.usd`。
+V2 只有 `urdf` 与 `mjcf`，尚无 USD。
 
 IMU 不在 URDF 与 USD 中表达：`urdf` 不写 sensor，`usd` 也不携带 IMU prim。
 MuJoCo 侧由 `mjcf` 的 `imu` site 与 `imu_ang_vel` / `imu_lin_vel` / `imu_lin_acc` 提供；
@@ -223,6 +245,28 @@ uv pip install -e .
 #   [tool.uv.sources]
 #   origo-description = { path = "../origo-description", editable = true }
 ```
+
+### 选择机器人变体
+
+默认加载 V1（`origo`）。切换到 V2 需在导入前设置环境变量：
+
+```bash
+ORIGO_ROBOT=origo_v2 python your_script.py
+```
+
+```python
+import os
+os.environ["ORIGO_ROBOT"] = "origo_v2"   # 必须在 import 之前
+
+from origo_description import ROBOT_NAME, get_mjcf_path, get_effort_limit
+ROBOT_NAME                    # "origo_v2"
+get_mjcf_path()               # .../assets/origo_v2/mjcf/origo_v2.xml
+get_effort_limit("left_knee_joint")        # 55.0
+get_effort_limit("left_ankle_pitch_joint") # 25.0
+```
+
+V2 只覆盖 `config/origo_v2/actuators.yaml`；`joints.yaml` 与 `imu.yaml` 继续使用 `config/` 下的共享定义。
+`ORIGO_ROBOT` 只允许字母、数字与下划线，未设置时行为与 V1 完全一致。
 
 ### 读取关节定义
 
