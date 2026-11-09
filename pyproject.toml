@@ -31,7 +31,7 @@ dev = ["pytest", "ruff", "mypy", "pre-commit"]
 
 [project.urls]
 Homepage = "https://origo.bot"
-Repository = "https://github.com/origo-robotics/origo-description"
+Repository = "https://github.com/ZerothRobot/origo-description"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/origo_description"]
