@@ -236,7 +236,10 @@ pitch/roll 常值偏置。这些不属于资产描述，不应写入 `imu.yaml`�
 ### 安装
 
 ```bash
-# 独立安装
+# 使用 uv.lock 可复现安装项目及开发依赖
+uv sync --extra dev
+
+# 独立安装（不使用锁文件）
 uv pip install -e .
 
 # 或作为其他仓库的依赖（推荐）
