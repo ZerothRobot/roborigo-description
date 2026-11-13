@@ -1,0 +1,383 @@
+{
+  "robot": "roborigo",
+  "date": "2026-11-07",
+  "status": "PASS_CAD_MASS_INERTIA_GEOMETRY_AND_MUJOCO_OFFLINE",
+  "source_assembly": "D:\\nqj\\设置指南编辑器嵌入式教程\\docs\\robot\\乐享\\Zero1-edu02\\edu3_nqj07.SLDASM",
+  "source_assembly_sha256": "6abd1683c41e5485c4f07310fd6400283156f4384b0dcebf986b927a45a55f3b",
+  "raw_export_sha256": "3c00035f54b0608d6a96cd932e21082e81b35382a5c408ddb889cf9607ec6e42",
+  "reference_urdf_sha256": "3ccc2a5f1ef29213a388b80d8e57527e3d42720fb86207bdc11b5b4eab79ab58",
+  "reference_version": "student_nqj18_execution_contract R3_20260806",
+  "urdf": "urdf/roborigo.urdf",
+  "urdf_sha256": "d1b97b9fdbfc4fef448774af03f4c774225d4d2232c330bf859735f239535401",
+  "mass_kg": 9.547509587238885,
+  "base_frame_translation_from_raw_export_m": [
+    0.024394705596055347,
+    0.12000000000000002,
+    0.39033827700743007
+  ],
+  "base_frame_recovery_anchor_offsets_m": [
+    [
+      0.024394705596055347,
+      0.12000000000000002,
+      0.39033827700743007
+    ],
+    [
+      0.024394705596055347,
+      0.12000000000000005,
+      0.39033827700743
+    ],
+    [
+      0.024394705596055374,
+      0.12000000000000001,
+      0.39033827700743007
+    ]
+  ],
+  "hip_roll_update": {
+    "joints": [
+      "left_thigh_roll_joint",
+      "right_thigh_roll_joint"
+    ],
+    "effort_Nm": 25,
+    "dynamics_source": "same 25 Nm knee motor reference; not newly identified"
+  },
+  "meshes": [
+    {
+      "file": "base_link.STL",
+      "triangles": 109386,
+      "bounds_min_m": [
+        -0.051276929676532745,
+        -0.06100000441074371,
+        -0.022481298074126244
+      ],
+      "bounds_max_m": [
+        0.06247086822986603,
+        0.06100000813603401,
+        0.10277273505926132
+      ],
+      "sha256": "68d4f61da9d405f87f5256965e7985c101c58f40ad4a0421325fcc7c6d933a7e"
+    },
+    {
+      "file": "link_1.STL",
+      "triangles": 6956,
+      "bounds_min_m": [
+        -0.03460520878434181,
+        -0.0270074512809515,
+        -0.1378304809331894
+      ],
+      "bounds_max_m": [
+        0.04273555055260658,
+        0.03499254956841469,
+        0.0050334925763309
+      ],
+      "sha256": "0f464728244121cf4d90da28c335b5b7aa4baa5ccd9643ea25355b2084d35df8"
+    },
+    {
+      "file": "link_10.STL",
+      "triangles": 64580,
+      "bounds_min_m": [
+        -0.04078270494937897,
+        -0.012884821742773056,
+        -0.187539204955101
+      ],
+      "bounds_max_m": [
+        0.04455925151705742,
+        0.050993744283914566,
+        0.03143984451889992
+      ],
+      "sha256": "c6150ffc4c5c14dcb6294654c7e6986d86511ce0170e6c85da60b4fe47d63224"
+    },
+    {
+      "file": "link_11.STL",
+      "triangles": 640,
+      "bounds_min_m": [
+        -0.011002306826412678,
+        -0.010999999940395355,
+        -0.004999999422580004
+      ],
+      "bounds_max_m": [
+        0.010997693054378033,
+        0.010999998077750206,
+        0.005000002216547728
+      ],
+      "sha256": "9186f12e21b3f8f71bc065187ec3ee0ea663408529a127d8589fd9ad6a23ce7f"
+    },
+    {
+      "file": "link_12.STL",
+      "triangles": 8638,
+      "bounds_min_m": [
+        -0.07768703997135162,
+        -0.029950201511383057,
+        -0.0428653359413147
+      ],
+      "bounds_max_m": [
+        0.09231270104646683,
+        0.029950203374028206,
+        0.009998342953622341
+      ],
+      "sha256": "e358c625a6275754f25b1cc48463eff651410d9fa44e670dbbbe4d621edff0e5"
+    },
+    {
+      "file": "link_13.STL",
+      "triangles": 45928,
+      "bounds_min_m": [
+        -0.07341460883617401,
+        -0.13502353429794312,
+        0.00039902556454762816
+      ],
+      "bounds_max_m": [
+        0.04426589608192444,
+        0.13497646152973175,
+        0.20446982979774475
+      ],
+      "sha256": "9457fec9d330506be6f49ca7227d49bfcca8fd05a7219fab3eae29bd5e97fd02"
+    },
+    {
+      "file": "link_14.STL",
+      "triangles": 9460,
+      "bounds_min_m": [
+        -0.027508798986673355,
+        -0.0039979079738259315,
+        -0.025708116590976715
+      ],
+      "bounds_max_m": [
+        0.02749120071530342,
+        0.06818999350070953,
+        0.04729189723730087
+      ],
+      "sha256": "80cddbeaa996a42dbc093ebf6884a6383563ce4ebe728418f5823639fb19ea05"
+    },
+    {
+      "file": "link_15.STL",
+      "triangles": 5084,
+      "bounds_min_m": [
+        -0.038101017475128174,
+        -0.019984710961580276,
+        -0.055582087486982346
+      ],
+      "bounds_max_m": [
+        0.013998650945723057,
+        0.0200152900069952,
+        0.017476487904787064
+      ],
+      "sha256": "0b4a17628818eed06b739d77c443598a811898307ddb0dd381520f0d8b423a5e"
+    },
+    {
+      "file": "link_16.STL",
+      "triangles": 5496,
+      "bounds_min_m": [
+        -0.029110848903656006,
+        -0.024988729506731033,
+        -0.09916704893112183
+      ],
+      "bounds_max_m": [
+        0.03193677216768265,
+        0.031011270359158516,
+        0.005000653211027384
+      ],
+      "sha256": "785aaef0f2b2e14253c787e02d00e16236521d02512b6592bafcdee74fa8351e"
+    },
+    {
+      "file": "link_17.STL",
+      "triangles": 7616,
+      "bounds_min_m": [
+        -0.03085702657699585,
+        -0.009395390748977661,
+        -0.16716806590557098
+      ],
+      "bounds_max_m": [
+        0.029790282249450684,
+        0.04300007224082947,
+        0.02495235949754715
+      ],
+      "sha256": "4a848f6ebcba59b563f2c656dac8318b32c2d6a8474475fea95f6340fdff7e04"
+    },
+    {
+      "file": "link_19.STL",
+      "triangles": 9460,
+      "bounds_min_m": [
+        -0.02750861644744873,
+        -0.06818999350070953,
+        -0.025708116590976715
+      ],
+      "bounds_max_m": [
+        0.027491385117173195,
+        0.0039979079738259315,
+        0.04729189723730087
+      ],
+      "sha256": "b9e1efd2193b12005e286a4368942f2af99182a909d5e030009bdc9a9599bbbe"
+    },
+    {
+      "file": "link_2.STL",
+      "triangles": 5010,
+      "bounds_min_m": [
+        -0.035761021077632904,
+        -0.022622480988502502,
+        -0.05349154397845268
+      ],
+      "bounds_max_m": [
+        0.023831184953451157,
+        0.022655153647065163,
+        0.035669852048158646
+      ],
+      "sha256": "5a728da0628039fc07614d961564b496b89702f52019a4bd13b149d5b72400f5"
+    },
+    {
+      "file": "link_20.STL",
+      "triangles": 5084,
+      "bounds_min_m": [
+        -0.038101017475128174,
+        -0.020015329122543335,
+        -0.05558217316865921
+      ],
+      "bounds_max_m": [
+        0.013998650945723057,
+        0.019984671846032143,
+        0.0174764022231102
+      ],
+      "sha256": "84b2230a8b5bc807d0a900b15918174cefd4644b97048b003dc78b76bc34c342"
+    },
+    {
+      "file": "link_21.STL",
+      "triangles": 5504,
+      "bounds_min_m": [
+        -0.02911076322197914,
+        -0.0310113113373518,
+        -0.09916704893112183
+      ],
+      "bounds_max_m": [
+        0.03193685784935951,
+        0.0249886903911829,
+        0.005000653211027384
+      ],
+      "sha256": "7a842fa74c0815c07b0225c04ba18ac66100e6cb0e9fd97f4ede815f3ec3e4c8"
+    },
+    {
+      "file": "link_22.STL",
+      "triangles": 7616,
+      "bounds_min_m": [
+        -0.030857110396027565,
+        -0.04300007224082947,
+        -0.16716809570789337
+      ],
+      "bounds_max_m": [
+        0.029790198430418968,
+        0.009395390748977661,
+        0.024952320381999016
+      ],
+      "sha256": "c6d287d7bee3bdde01cfda3a1db215dd53a09404b9ac4c17a820d59e00853706"
+    },
+    {
+      "file": "link_3.STL",
+      "triangles": 47104,
+      "bounds_min_m": [
+        -0.03945750370621681,
+        -0.004702122416347265,
+        -0.029942255467176437
+      ],
+      "bounds_max_m": [
+        0.01754249818623066,
+        0.06879787892103195,
+        0.037051934748888016
+      ],
+      "sha256": "bf8e6903b1518d32471aeb816bb76fb43a91aebea96c6c82e66e783cb85ab4f1"
+    },
+    {
+      "file": "link_4.STL",
+      "triangles": 64584,
+      "bounds_min_m": [
+        -0.04078270494937897,
+        -0.050993744283914566,
+        -0.18753941357135773
+      ],
+      "bounds_max_m": [
+        0.04455925151705742,
+        0.012884821742773056,
+        0.031439632177352905
+      ],
+      "sha256": "609e68f15c07ce82861ccf2bf7347997537dfd5785aeac19415112effd671b8b"
+    },
+    {
+      "file": "link_5.STL",
+      "triangles": 640,
+      "bounds_min_m": [
+        -0.010997693054378033,
+        -0.010999998077750206,
+        -0.004999999422580004
+      ],
+      "bounds_max_m": [
+        0.011002306826412678,
+        0.010999999940395355,
+        0.005000002216547728
+      ],
+      "sha256": "4e26e3f0b28ef52df262cf2e5d6b170231e9b5a9d9262800a33d8d64da9eae16"
+    },
+    {
+      "file": "link_6.STL",
+      "triangles": 8638,
+      "bounds_min_m": [
+        -0.07768242061138153,
+        -0.029950201511383057,
+        -0.0428653359413147
+      ],
+      "bounds_max_m": [
+        0.09231731295585632,
+        0.029950203374028206,
+        0.009998342953622341
+      ],
+      "sha256": "344e7bad654c4e6c82d04157a17d2a4e6cdcd741d102c8b36ae6749111f637d2"
+    },
+    {
+      "file": "link_7.STL",
+      "triangles": 6976,
+      "bounds_min_m": [
+        -0.03460525721311569,
+        -0.03499254956841469,
+        -0.1378304809331894
+      ],
+      "bounds_max_m": [
+        0.042735498398542404,
+        0.0270074512809515,
+        0.0050334925763309
+      ],
+      "sha256": "4c9cb485d717ccf00438674f7b9f12eebc951eaa2164f675a797123cb04e4f06"
+    },
+    {
+      "file": "link_8.STL",
+      "triangles": 5010,
+      "bounds_min_m": [
+        -0.035761021077632904,
+        -0.022655153647065163,
+        -0.053491491824388504
+      ],
+      "bounds_max_m": [
+        0.023831184953451157,
+        0.022622479125857353,
+        0.035669904202222824
+      ],
+      "sha256": "a5786f2d025c0b219eeb137c9ba7ef0e66f05e0f30f72de6310a39a145826a2c"
+    },
+    {
+      "file": "link_9.STL",
+      "triangles": 47120,
+      "bounds_min_m": [
+        -0.03945750370621681,
+        -0.06879787892103195,
+        -0.029942043125629425
+      ],
+      "bounds_max_m": [
+        0.01754249818623066,
+        0.004702122416347265,
+        0.03705214709043503
+      ],
+      "sha256": "1cdb630455b0eed099adca10a8c2b72506b6f19ce191af2f15dcd7ec221d1ccd"
+    }
+  ],
+  "scope": "CAD-consistent rigid-link model. Previous verified semantic names, axes and ROM retained; fresh current CAD mass/COM/inertia and meshes. URDF effort uses previous physical 10/25 Nm convention, not training-only 20/50 scaling. Differential ankle motor coupling remains a separate runtime responsibility.",
+  "engine_validation": "evidence/validation_mujoco.json",
+  "inertia_sign_validation": "evidence/validation_inertia_sign_geometry.json",
+  "reference_inertia_correction": {
+    "scope": "The identified nqj18 R3 reference file only; no historical deployment files modified.",
+    "finding": "Reference offdiagonal terms copied positive CAD products of inertia. New URDF uses tensor offdiagonals -integral xy dm, verified independently against six single-part STL volume integrals.",
+    "mesh_vs_new_max_relative_error": 0.001066079669393751
+  }
+}
