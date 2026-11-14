@@ -68,4 +68,4 @@ evidence/reference_nqj18_R3.urdf：本次用于对照的旧修正版快照（网
 不是另一个待使用的新版入口）。脚本作为生成与核验过程记录保留，含原工程路径。
 
 原 SolidWorks 装配、原始导出和旧训练发布文件均未覆盖。
-最终 URDF SHA256：1f6aeb7ada85f31ad0705b7e58523abe0ac4dd22f18083a3567ce8485bacbf73
+最终 URDF SHA256：d1b97b9fdbfc4fef448774af03f4c774225d4d2232c330bf859735f239535401
