@@ -1,4 +1,4 @@
-# Origo 执行器参数 —— 权威来源
+# RoboRigo 执行器参数 —— 权威来源
 #
 # 关节模组型号按实际装机映射：四个 thigh_pitch/knee 关节使用 25 Nm 模组，其余关节使用 10 Nm 模组。
 # effort_limit 为单模组峰值力矩，写入 URDF；effort_limit_sim 为仿真力矩上限，
@@ -8,11 +8,11 @@
 # armature、增益和摩擦参数保留现有仿真/系统辨识值，不由电机峰值规格推导。
 # action_scale 保持既有部署契约，不随 effort_limit_sim 收紧而重算；收紧后策略需重训。
 
-robot: origo
+robot: roborigo
 
 motor_specs:
   10Nm:
-    source: ../../origo-hardware/元点电机底层控制_20260823/10N.m关节模组使用说明书(单个模组盒装).pdf
+    source: ../../roborigo-hardware/元点电机底层控制_20260823/10N.m关节模组使用说明书(单个模组盒装).pdf
     rated_torque_nm: 3.75
     peak_torque_nm: 10.0
     no_load_speed_rpm: 235.0
@@ -35,7 +35,7 @@ motor_specs:
     back_emf_constant_vrms_per_rpm: 0.1395
     speed_tolerance_fraction: 0.10
   25Nm:
-    source: ../../origo-hardware/元点电机底层控制_20260823/25N.m关节模组使用说明书(单个模组盒装).pdf
+    source: ../../roborigo-hardware/元点电机底层控制_20260823/25N.m关节模组使用说明书(单个模组盒装).pdf
     rated_torque_nm: 7.0
     peak_torque_nm: 25.0
     no_load_speed_rpm: 174.0

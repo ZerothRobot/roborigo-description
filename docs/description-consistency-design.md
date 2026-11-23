@@ -1,15 +1,15 @@
-# Origo 描述一致性与跨仓库校验设计
+# RoboRigo 描述一致性与跨仓库校验设计
 
 ## 目标
 
-统一 Origo 的执行器速度、机器人根部高度、IMU 安装定义，并通过 `origo-pipeline` 提供跨仓库一致性检查接口。
+统一 RoboRigo 的执行器速度、机器人根部高度、IMU 安装定义，并通过 `roborigo-pipeline` 提供跨仓库一致性检查接口。
 
 ## 参数来源
 
 - `config/joints.yaml`：关节顺序、轴、位置限位、URDF/MJCF 根部站立高度和训练初始状态。
 - `config/actuators.yaml`：执行器组、10 Nm/25 Nm 模组规格、关节侧速度限制、组合力矩上限。
 - `config/imu.yaml`：IMU 父连杆、安装位置和姿态、传感器名称。
-- `assets/origo/urdf/origo.urdf`：几何、质心、惯量和关节物理描述。
+- `assets/roborigo/urdf/roborigo.urdf`：几何、质心、惯量和关节物理描述。
 
 ## 执行器规则
 
@@ -43,7 +43,7 @@ MJCF 保留角速度、线速度和加速度传感器，并增加 `framequat`，
 
 ## 一致性检查
 
-`origo-pipeline` 的 description 检查接口负责检查：
+`roborigo-pipeline` 的 description 检查接口负责检查：
 
 - joints.yaml 与 URDF、MJCF 的关节顺序、轴、位置限位和速度限制；
 - actuator groups 对全部关节的唯一覆盖、力矩和速度字段；
@@ -52,6 +52,6 @@ MJCF 保留角速度、线速度和加速度传感器，并增加 `framequat`，
 - MJCF 执行器力矩范围、关节阻尼、摩擦和电枢惯量；
 - IMU site 位姿、`framequat`、角速度/线速度/加速度传感器；
 - 根部站立高度和训练初始高度；
-- `origo-retarget`、`origo-rl-mjlab`、`origo-rl-isaaclab` 和 `origo-web` 的资产副本、manifest 与消费者配置。
+- `roborigo-retarget`、`roborigo-rl-mjlab`、`roborigo-rl-isaaclab` 和 `roborigo-web` 的资产副本、manifest 与消费者配置。
 
 检查结果继续通过现有 `scripts/check_description.py` 输出文本或 JSON，供 CI 和其他工具调用。

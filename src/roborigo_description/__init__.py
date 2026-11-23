@@ -1,12 +1,12 @@
-"""Origo 机器人描述。
+"""RoboRigo 机器人描述。
 
-本包提供 Origo 人形机器人的关节定义、执行器参数与仿真资产路径。
-``origo-retarget``、``origo-rl-mjlab``、``origo-rl-isaaclab``、``origo-deploy``
+本包提供 RoboRigo 人形机器人的关节定义、执行器参数与仿真资产路径。
+``roborigo-retarget``、``roborigo-rl-mjlab``、``roborigo-rl-isaaclab``、``roborigo-deploy``
 全部从本包消费机器人描述。
 
 快速上手::
 
-    from origo_description import JOINT_NAMES, get_joint_limits, get_action_scale
+    from roborigo_description import JOINT_NAMES, get_joint_limits, get_action_scale
 
     print(len(JOINT_NAMES))                        # 21
     print(get_joint_limits("left_knee_joint"))     # (0.0, 1.2217)

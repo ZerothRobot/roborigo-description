@@ -1,6 +1,6 @@
 """资产与配置路径解析。
 
-本模块集中处理 Origo 描述资产的路径，使消费方无需硬编码任何路径。
+本模块集中处理 RoboRigo 描述资产的路径，使消费方无需硬编码任何路径。
 """
 
 from __future__ import annotations
@@ -29,11 +29,11 @@ __all__ = [
 PACKAGE_ROOT: Path = Path(__file__).resolve().parent
 REPO_ROOT: Path = PACKAGE_ROOT.parent.parent
 
-# 机器人变体。默认 origo（V1）；设置 ORIGO_ROBOT=origo_v2 可切换到 V2。
-# 选型在导入时完成，消费方须在 import origo_description 之前设置环境变量。
-ROBOT_NAME: str = os.environ.get("ORIGO_ROBOT", "origo")
+# 机器人资产名。默认 roborigo；设置 ROBORIGO_ROBOT 可指向其他资产目录。
+# 取值在导入时完成，消费方须在 import roborigo_description 之前设置环境变量。
+ROBOT_NAME: str = os.environ.get("ROBORIGO_ROBOT", "roborigo")
 if not re.fullmatch(r"[A-Za-z0-9_]+", ROBOT_NAME):
-    raise ValueError(f"ORIGO_ROBOT 只允许字母、数字与下划线：{ROBOT_NAME!r}")
+    raise ValueError(f"ROBORIGO_ROBOT 只允许字母、数字与下划线：{ROBOT_NAME!r}")
 
 ASSET_NAME: str = ROBOT_NAME
 
@@ -42,7 +42,7 @@ _PACKAGED_CONFIG = PACKAGE_ROOT / "config"
 CONFIG_DIR: Path = _PACKAGED_CONFIG if _PACKAGED_CONFIG.is_dir() else REPO_ROOT / "config"
 
 # 资产根目录。允许通过环境变量覆盖，便于消费方指向自定义位置。
-ASSET_ROOT: Path = Path(os.environ.get("ORIGO_ASSET_ROOT", REPO_ROOT / "assets"))
+ASSET_ROOT: Path = Path(os.environ.get("ROBORIGO_ASSET_ROOT", REPO_ROOT / "assets"))
 
 
 def asset_root() -> Path:
@@ -78,7 +78,10 @@ def get_urdf_path() -> Path:
 
 
 def get_mjcf_path() -> Path:
-    """返回 MJCF（MuJoCo XML）路径。"""
+    """返回 MJCF（MuJoCo XML）路径。
+
+    MJCF 由消费方从权威 URDF 生成，本仓库不随资产提交该文件。
+    """
     return ASSET_ROOT / ASSET_NAME / "mjcf" / f"{ASSET_NAME}.xml"
 
 
@@ -98,14 +101,14 @@ def require_assets() -> None:
     资产未就位时，消费方调用本函数会得到明确指引，
     而不是一个难以理解的 ``FileNotFoundError``。
     """
-    mjcf = get_mjcf_path()
-    if not mjcf.is_file():
+    urdf = get_urdf_path()
+    if not urdf.is_file():
         raise FileNotFoundError(
-            f"Origo 机器人资产未就位：{mjcf}\n"
+            f"RoboRigo 机器人资产未就位：{urdf}\n"
             "\n"
             "可能的原因：\n"
             "  1. 资产未安装或未随仓库检出\n"
-            "  2. 资产位于其他位置 —— 可设置环境变量 ORIGO_ASSET_ROOT 指向它\n"
+            "  2. 资产位于其他位置 —— 可设置环境变量 ROBORIGO_ASSET_ROOT 指向它\n"
             "\n"
             f"当前资产根目录：{ASSET_ROOT}"
         )

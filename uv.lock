@@ -732,7 +732,7 @@ wheels = [
 ]
 
 [[package]]
-name = "origo-description"
+name = "roborigo-description"
 version = "0.2.0"
 source = { editable = "." }
 dependencies = [

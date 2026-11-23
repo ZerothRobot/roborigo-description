@@ -379,5 +379,7 @@
     "scope": "The identified nqj18 R3 reference file only; no historical deployment files modified.",
     "finding": "Reference offdiagonal terms copied positive CAD products of inertia. New URDF uses tensor offdiagonals -integral xy dm, verified independently against six single-part STL volume integrals.",
     "mesh_vs_new_max_relative_error": 0.001066079669393751
-  }
+  },
+  "mjcf": "mjcf/roborigo.xml",
+  "mjcf_sha256": "220ea33ab6a82503023bc74d4882b492eec1ada8b8f01ec9e9f7f456fa563efe"
 }

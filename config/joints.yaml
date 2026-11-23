@@ -1,4 +1,4 @@
-# Origo 关节定义 —— 权威来源
+# RoboRigo 关节定义 —— 权威来源
 #
 # 本文件是关节名、顺序、限位、旋转轴的权威来源。
 # 任何仓库不得复制本文件内容。改动走 dev -> PR -> main。
@@ -7,8 +7,8 @@
 # axis：关节旋转轴（在父连杆坐标系下）
 # ⚠️ 左右腿互为镜像，限位与轴均需独立读取，不得假设对称。
 
-robot: origo
-model_name: origo
+robot: roborigo
+model_name: roborigo
 dof: 21
 floating_base: true          # MJCF 中另有 1 个浮动基座关节
 root_stand_height: 0.3680     # 零关节角下根 body 的站立高度（米）

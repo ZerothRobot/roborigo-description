@@ -3,14 +3,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "origo-description"
+name = "roborigo-description"
 version = "0.2.0"
-description = "Origo 人形机器人的关节定义、执行器参数与仿真资产"
+description = "RoboRigo 人形机器人的关节定义、执行器参数与仿真资产"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
-authors = [{ name = "The Origo Project" }]
-keywords = ["robotics", "humanoid", "urdf", "mjcf", "mujoco", "origo"]
+authors = [{ name = "The RoboRigo Project" }]
+keywords = ["robotics", "humanoid", "urdf", "mjcf", "mujoco", "roborigo"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -30,14 +30,14 @@ dependencies = [
 dev = ["pytest", "ruff", "mypy", "pre-commit"]
 
 [project.urls]
-Homepage = "https://origo.bot"
-Repository = "https://github.com/ZerothRobot/origo-description"
+Homepage = "https://roborigo.bot"
+Repository = "https://github.com/ZerothRobot/roborigo-description"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/origo_description"]
+packages = ["src/roborigo_description"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"config" = "origo_description/config"
+"config" = "roborigo_description/config"
 
 [tool.ruff]
 line-length = 120
