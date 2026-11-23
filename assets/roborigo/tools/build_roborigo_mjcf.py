@@ -131,6 +131,7 @@ def _label_geoms(root: ET.Element) -> None:
 def _refresh_integrity_metadata() -> None:
     manifest_path = ASSET_ROOT / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["urdf_sha256"] = hashlib.sha256(URDF_PATH.read_bytes()).hexdigest()
     manifest["mjcf"] = MJCF_PATH.relative_to(ASSET_ROOT).as_posix()
     manifest["mjcf_sha256"] = hashlib.sha256(MJCF_PATH.read_bytes()).hexdigest()
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

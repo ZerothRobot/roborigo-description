@@ -8,7 +8,7 @@
   "reference_urdf_sha256": "3ccc2a5f1ef29213a388b80d8e57527e3d42720fb86207bdc11b5b4eab79ab58",
   "reference_version": "student_nqj18_execution_contract R3_20260806",
   "urdf": "urdf/roborigo.urdf",
-  "urdf_sha256": "d1b97b9fdbfc4fef448774af03f4c774225d4d2232c330bf859735f239535401",
+  "urdf_sha256": "a6985cb4fa55172167077620efa585994f421160cd1fd6ec27f6bdeee2c01026",
   "mass_kg": 9.547509587238885,
   "base_frame_translation_from_raw_export_m": [
     0.024394705596055347,
@@ -381,5 +381,5 @@
     "mesh_vs_new_max_relative_error": 0.001066079669393751
   },
   "mjcf": "mjcf/roborigo.xml",
-  "mjcf_sha256": "220ea33ab6a82503023bc74d4882b492eec1ada8b8f01ec9e9f7f456fa563efe"
+  "mjcf_sha256": "2ba8f4b95e0c797aa5319bb45aec3a1e04a9b4081cb98106e59e18ea4e94927c"
 }

@@ -13,17 +13,17 @@
 
 ## 执行器规则
 
-实际装机映射为：`left_thigh_pitch_joint`、`left_knee_joint`、
-`right_thigh_pitch_joint`、`right_knee_joint` 使用 25 Nm 峰值模组；其余 17 个关节使用
+实际装机映射为：`left/right_thigh_pitch_joint`、`left/right_thigh_roll_joint`、
+`left/right_knee_joint` 共 6 个关节使用 25 Nm 峰值模组；其余 15 个关节使用
 10 Nm 峰值模组。`effort_limit` 表示单模组的手册峰值扭矩，用于 URDF 与硬件接口；
 `effort_limit_sim` 表示仿真力矩上限，当前与 `effort_limit` 一致，用于 MJCF 和仿真执行器配置。
 旧 50/20/40 Nm 仿真探针值已移除；训练与 USD 使用同一套 25/10 Nm 力矩上限。
 
 `action_scale` 保持既有部署契约，不随力矩上限收紧而重算；收紧后受影响策略需要重训。
 
-手册中的额定负载转速为 120 rpm，峰值负载转速为 100 rpm。当前
-`velocity_limit` 按额定负载转速取值，换算为 `120 * 2π / 60 = 12.5663706144 rad/s`；
-这是项目采用的名义输出轴限速，不是峰值扭矩工况转速，也不再除以减速比。
+`velocity_limit` 取自权威 URDF：25 Nm 关节与非踝部 10 Nm 关节为 `24 rad/s`，
+踝 pitch/roll 为 `12 rad/s`。手册额定负载转速为 120 rpm（换算 `12.5663706144 rad/s`），
+两者存在差异，本轮按 URDF 统一，硬件侧仍需确认。
 
 ## 高度语义
 
@@ -35,7 +35,7 @@
 
 IMU 位置按用户约定取 URDF `base_link` 的惯性原点：
 
-`[0.00760964037396047, -0.00000738329555537154, 0.0345123249482792]`
+`[0.007609534077331656, -7.380366602430244e-06, 0.03451206467381301]`
 
 姿态取 `wxyz = [1, 0, 0, 0]`。该值表示 IMU 坐标系与 `base_link` 对齐；位置取模型质心原点的工程约定，不代表真实传感器安装位置的实测值。
 

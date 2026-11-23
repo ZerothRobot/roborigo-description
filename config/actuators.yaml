@@ -1,10 +1,12 @@
 # RoboRigo 执行器参数 —— 权威来源
 #
-# 关节模组型号按实际装机映射：四个 thigh_pitch/knee 关节使用 25 Nm 模组，其余关节使用 10 Nm 模组。
+# 关节模组型号按权威 URDF 映射：thigh_pitch / thigh_roll / knee 共 6 个关节使用 25 Nm 模组，
+# 其余 15 个关节使用 10 Nm 模组。
 # effort_limit 为单模组峰值力矩，写入 URDF；effort_limit_sim 为仿真力矩上限，
 # 当前与硬件峰值一致，避免训练使用高于实机的力矩。
-# velocity_limit 按手册额定负载转速 120 rpm × 2π/60 换算为输出轴 rad/s；
-# 峰值负载转速 100 rpm 是峰值扭矩工况，不作为额定限速。
+# velocity_limit 取自权威 URDF 的关节限速：25 Nm 关节与非踝部 10 Nm 关节为 24 rad/s，
+# 踝 pitch/roll 为 12 rad/s。该值与手册额定负载转速换算值 12.5663706144 rad/s 不同，
+# 本轮按 URDF 统一，硬件侧仍需确认。
 # armature、增益和摩擦参数保留现有仿真/系统辨识值，不由电机峰值规格推导。
 # action_scale 保持既有部署契约，不随 effort_limit_sim 收紧而重算；收紧后策略需重训。
 
@@ -65,12 +67,13 @@ actuator_groups:
     motor_model: 25Nm
     patterns:
       - '.*_thigh_pitch_joint'
+      - '.*_thigh_roll_joint'
       - '.*_knee_joint'
     stiffness: 100.0
     damping: 3.0
     effort_limit: 25.0
     effort_limit_sim: 25.0
-    velocity_limit: 12.5663706144
+    velocity_limit: 24.0
     armature: 0.02649
     coulomb_friction_nm: 0.51
     viscous_damping_nm_s_per_rad: 0.0432
@@ -79,14 +82,13 @@ actuator_groups:
   - name: lateral
     motor_model: 10Nm
     patterns:
-      - '.*_thigh_roll_joint'
       - '.*_thigh_yaw_joint'
       - 'torso_joint'
     stiffness: 80.0
     damping: 2.5
     effort_limit: 10.0
     effort_limit_sim: 10.0
-    velocity_limit: 12.5663706144
+    velocity_limit: 24.0
     armature: 0.0067367
     coulomb_friction_nm: 0.146
     viscous_damping_nm_s_per_rad: 0.0306
@@ -101,7 +103,7 @@ actuator_groups:
     damping: 1.5
     effort_limit: 10.0
     effort_limit_sim: 10.0
-    velocity_limit: 12.5663706144
+    velocity_limit: 12.0
     armature: 0.0067367
     coulomb_friction_nm: 0.146
     viscous_damping_nm_s_per_rad: 0.0306
@@ -116,7 +118,7 @@ actuator_groups:
     damping: 1.2
     effort_limit: 10.0
     effort_limit_sim: 10.0
-    velocity_limit: 12.5663706144
+    velocity_limit: 24.0
     armature: 0.0067367
     coulomb_friction_nm: 0.146
     viscous_damping_nm_s_per_rad: 0.0306

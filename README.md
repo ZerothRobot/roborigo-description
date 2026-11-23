@@ -150,12 +150,6 @@ URDF 与 MJCF 都不含 keyframe，初始姿态只由 `config/joints.yaml` 定�
 - `config/joints.yaml` 的 `collision` 段是消费方加载时的覆写规则
   （`roborigo-rl-mjlab` 按它把非踝部几何降为 `condim=1`），不是对资产的要求。
 
-### 已知差异
-
-`config/actuators.yaml` 的执行器分组仍按 4 个 25 Nm / 17 个 10 Nm、`velocity_limit = 12.5663706144`
-记录；当前 URDF 记录为 6 个 25 Nm / 15 个 10 Nm，25 Nm 与非踝部 10 Nm 关节速度为 `24 rad/s`、
-踝关节为 `12 rad/s`。两者需要在一次独立的参数变更中对齐，未在本仓库的命名迁移中调整。
-
 ---
 
 ## 使用方式
