@@ -1,8 +1,8 @@
-# RoboRigo 描述一致性与跨仓库校验设计
+# Roborigo 描述一致性与跨仓库校验设计
 
 ## 目标
 
-统一 RoboRigo 的执行器速度、机器人根部高度、IMU 安装定义，并通过 `roborigo-pipeline` 提供跨仓库一致性检查接口。
+统一 Roborigo 的执行器速度、机器人根部高度、IMU 安装定义，并通过 `roborigo-pipeline` 提供跨仓库一致性检查接口。
 
 ## 参数来源
 

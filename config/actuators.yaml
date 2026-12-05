@@ -1,4 +1,4 @@
-# RoboRigo 执行器参数 —— 权威来源
+# Roborigo 执行器参数 —— 权威来源
 #
 # 关节模组型号按权威 URDF 映射：thigh_pitch / thigh_roll / knee 共 6 个关节使用 25 Nm 模组，
 # 其余 15 个关节使用 10 Nm 模组。

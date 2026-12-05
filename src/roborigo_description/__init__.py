@@ -1,6 +1,6 @@
-"""RoboRigo 机器人描述。
+"""Roborigo 机器人描述。
 
-本包提供 RoboRigo 人形机器人的关节定义、执行器参数与仿真资产路径。
+本包提供 Roborigo 人形机器人的关节定义、执行器参数与仿真资产路径。
 ``roborigo-retarget``、``roborigo-rl-mjlab``、``roborigo-rl-isaaclab``、``roborigo-deploy``
 全部从本包消费机器人描述。
 

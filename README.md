@@ -1,8 +1,8 @@
 # roborigo-description
 
-**RoboRigo 机器人描述的权威来源。**
+**Roborigo 机器人描述的权威来源。**
 
-本仓库定义 RoboRigo 人形机器人的几何、运动学与执行器参数。
+本仓库定义 Roborigo 人形机器人的几何、运动学与执行器参数。
 `roborigo-retarget`、`roborigo-rl-mjlab`、`roborigo-rl-isaaclab`、`roborigo-deploy`
 均从本仓库消费机器人描述。
 

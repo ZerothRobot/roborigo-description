@@ -1,5 +1,5 @@
 # Copyright (c) 2026-2027 zh
-"""从 RoboRigo URDF 生成权威 MJCF 与校验清单。
+"""从 Roborigo URDF 生成权威 MJCF 与校验清单。
 
 内容：
     由 assets/roborigo/urdf/roborigo.urdf 生成浮动基座 MJCF，写入

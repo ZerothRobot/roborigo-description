@@ -1,6 +1,6 @@
 """资产与配置路径解析。
 
-本模块集中处理 RoboRigo 描述资产的路径，使消费方无需硬编码任何路径。
+本模块集中处理 Roborigo 描述资产的路径，使消费方无需硬编码任何路径。
 """
 
 from __future__ import annotations
@@ -104,7 +104,7 @@ def require_assets() -> None:
     urdf = get_urdf_path()
     if not urdf.is_file():
         raise FileNotFoundError(
-            f"RoboRigo 机器人资产未就位：{urdf}\n"
+            f"Roborigo 机器人资产未就位：{urdf}\n"
             "\n"
             "可能的原因：\n"
             "  1. 资产未安装或未随仓库检出\n"

@@ -5,11 +5,11 @@ build-backend = "hatchling.build"
 [project]
 name = "roborigo-description"
 version = "0.2.0"
-description = "RoboRigo 人形机器人的关节定义、执行器参数与仿真资产"
+description = "Roborigo 人形机器人的关节定义、执行器参数与仿真资产"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
-authors = [{ name = "The RoboRigo Project" }]
+authors = [{ name = "The Roborigo Project" }]
 keywords = ["robotics", "humanoid", "urdf", "mjcf", "mujoco", "roborigo"]
 classifiers = [
     "Development Status :: 3 - Alpha",

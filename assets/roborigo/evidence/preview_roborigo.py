@@ -20,7 +20,7 @@ try:
         renderer.update_scene(data,camera=cam);ims.append(Image.fromarray(renderer.render()))
     renderer.close()
     canvas=Image.new('RGB',(1600,950),'#eef1f5');canvas.paste(ims[0],(0,50));canvas.paste(ims[1],(800,50))
-    draw=ImageDraw.Draw(canvas);draw.text((20,15),'RoboRigo | 25 Nm hip-roll upgrade | Current CAD meshes | 9.547510 kg',fill='black')
+    draw=ImageDraw.Draw(canvas);draw.text((20,15),'Roborigo | 25 Nm hip-roll upgrade | Current CAD meshes | 9.547510 kg',fill='black')
     canvas.save(pkg/'preview.png')
     print('ENGINE PREVIEW SAVED',flush=True)
 except Exception as ex:

@@ -1,4 +1,4 @@
-﻿RoboRigo URDF 交付说明
+﻿Roborigo URDF 交付说明
 日期：2026-11-07
 
 使用文件：urdf/roborigo.urdf
