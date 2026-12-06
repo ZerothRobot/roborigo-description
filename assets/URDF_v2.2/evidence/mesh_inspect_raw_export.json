@@ -1,0 +1,247 @@
+{
+  "max_faces": 200000,
+  "files": [
+    {
+      "file": "base_link.STL",
+      "size_bytes": 13328384,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 8.0,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "left_ankle_pitch_link.STL",
+      "size_bytes": 24576,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 7.335,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "left_ankle_roll_Link.STL",
+      "size_bytes": 323584,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 7.984,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "left_arm_pitch_Link.STL",
+      "size_bytes": 4972544,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 8.0,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "left_arm_roll_joint_Link.STL",
+      "size_bytes": 172032,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 7.958,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "left_arm_yaw_Link.STL",
+      "size_bytes": 9768960,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 8.0,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "left_elbow_pitch_Link.STL",
+      "size_bytes": 241664,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 7.975,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "left_knee_Link.STL",
+      "size_bytes": 14315520,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 8.0,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "left_thigh_pitch_Link.STL",
+      "size_bytes": 4169728,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 8.0,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "left_thigh_roll_Link.STL",
+      "size_bytes": 159744,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 7.953,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "left_thigh_yaw_Link.STL",
+      "size_bytes": 5001216,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 8.0,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "right_ankle_pitch_Link.STL",
+      "size_bytes": 24576,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 7.336,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "right_ankle_roll_Link.STL",
+      "size_bytes": 323584,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 7.984,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "right_arm_pitch_Link.STL",
+      "size_bytes": 4931584,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 8.0,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "right_arm_roll_Link.STL",
+      "size_bytes": 167936,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 7.956,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "right_arm_yaw_Link.STL",
+      "size_bytes": 9687040,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 8.0,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "right_elbow_pitch_Link.STL",
+      "size_bytes": 241664,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 7.975,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "right_knee_Link.STL",
+      "size_bytes": 14241792,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 8.0,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "right_thigh_pitch_Link.STL",
+      "size_bytes": 4173824,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 8.0,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "right_thigh_roll_Link.STL",
+      "size_bytes": 155648,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 7.951,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "right_thigh_yaw_Link.STL",
+      "size_bytes": 4960256,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 8.0,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    },
+    {
+      "file": "torso_Link.STL",
+      "size_bytes": 11542528,
+      "header_ascii": "%TSD-Header-###%",
+      "header_hex": "255453442d4865616465722d23232325",
+      "entropy_bits_per_byte": 8.0,
+      "size_multiple_of_4096": true,
+      "binary_stl_layout_ok": false,
+      "triangles": null,
+      "verdict": "unreadable_ciphertext_or_not_binary_stl"
+    }
+  ]
+}

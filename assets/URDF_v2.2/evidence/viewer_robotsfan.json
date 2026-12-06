@@ -1,0 +1,8 @@
+{
+  "url": "https://viewer.robotsfan.com/",
+  "files": 23,
+  "notes": [],
+  "console": [],
+  "ok": true,
+  "text": "视觉 碰撞 惯量 质心 坐标轴 关节轴 阴影 光照 网格 +Z -Z +Y -Y +X -X 文件 关节 动画 结构 编辑 帮助 语言 🌙 文件 ⛶ ✕ Roborigo_v2_1.urdf URDF base_link.STL STL left_ankle_pitch_link.STL STL left_ankle_roll_Link.STL STL left_arm_pitch_Link.STL STL left_arm_roll_joint_Link.STL STL left_arm_yaw_Link.STL STL left_elbow_pitch_Link.STL STL left_knee_Link.STL STL left_thigh_pitch_Link.STL STL left_thigh_roll_Link.STL STL left_thigh_yaw_Link.STL STL right_ankle_pitch_Link.STL STL right_ankle_roll_Link.STL STL right_arm_pitch_Link.STL STL right_arm_roll_Link.STL STL right_arm_yaw_Link.STL STL right_elbow_pitch_Link.STL STL right_knee_Link.STL STL right_thigh_pitch_Link.STL STL right_thigh_roll_Link.STL STL right_thigh_yaw_Link.STL STL torso_Link.STL STL 关节 弧度 角度 重置 限位 ⛶ ✕ left_thigh_pitch_joint τ: v: rad left_thigh_roll_joint τ: v: rad left_thigh_yaw_joint τ: v: rad left_knee_joint τ: v: rad left_ankle_pitch_joint τ: v: rad left_ankle_roll_joint τ: v: rad right_thigh_pitch_joint τ: v: rad right_thigh_roll_joint τ: v: rad right_thigh_yaw_joint τ: v: rad right_knee_joint τ: v: rad right_ankle_pitch_joint τ: v: rad right_ankle_roll_joint τ: v: rad torso_joint τ: v: rad left_arm_pitch_joint τ: v: rad left_arm_roll_joint τ: v: rad left_arm_yaw_joint τ: v: rad left_elbow_pitch_joint τ: v: rad right_arm_pitch_joint τ: v: rad right_arm_roll_joint τ: v: rad right_arm_yaw_joint τ: v: rad right_elbow_pitch_joint τ: v: rad 结构 ⛶ ✕ 拖动: 移动 | 滚轮: 缩放 | 右键: 隐藏/显示 | Ctrl+左键: 测量 left_thigh_pitch_joint revolute right_thigh_pitch_joint revolute "
+}

@@ -1,0 +1,704 @@
+{
+  "robot": "Roborigo_v2_1",
+  "config": "C:\\Users\\admin\\Documents\\SW\\_build\\v21\\config.json",
+  "source_assembly": "C:\\Users\\admin\\Documents\\SW\\Roborigo_V0.2\\Roborigo.SLDASM",
+  "source_assembly_sha256": "f9f8b8d24ef4ea361a3a779ec08dcd6ebe7a9308ee1a19ce715eaf183b119af0",
+  "raw_export_urdf": "C:\\Users\\admin\\Documents\\SW\\Roborigo_URDF_v2.1\\urdf/Roborigo_URDF_v2.1.urdf",
+  "raw_export_sha256": "5cae456699e01a9643db89e0c59dbcbd7ba7e9b433ccff0525a821490633fac0",
+  "urdf": "urdf/Roborigo_v2_1.urdf",
+  "urdf_sha256": "1c00eef7eefd798f85c4f0d39821a470a8192a0848c8c9cc8a14366f7022eb07",
+  "links": 22,
+  "joints": 21,
+  "total_mass_kg": 9.29452,
+  "body_frame": {
+    "name": "base_",
+    "origin_in_assembly_m": [
+      0.019958964088534648,
+      0.05480471307747757,
+      0.42113891664885716
+    ],
+    "convention": "+Z up, +X forward, +Y left; joint rpy = 0"
+  },
+  "max_faces": 120000,
+  "mesh_triangles_total": 1501489,
+  "mesh_bytes_total": 75076298,
+  "meshes": [
+    {
+      "file": "base_link.STL",
+      "link": "base_link",
+      "triangles": 119795,
+      "triangles_cad": 593220,
+      "simplified": true,
+      "bounds_min": [
+        -0.052676612478276146,
+        -0.06138235852219201,
+        -0.04154471273475236
+      ],
+      "bounds_max": [
+        0.06371125320781056,
+        0.06133781265284038,
+        0.08441284653231088
+      ],
+      "sha256": "582a1c8cc51577773f1b61e09204fb442f1a782f93b3e766adea064b80bf6cf9",
+      "size_bytes": 5989834
+    },
+    {
+      "file": "left_thigh_pitch_Link.STL",
+      "link": "left_thigh_pitch_Link",
+      "triangles": 119932,
+      "triangles_cad": 184070,
+      "simplified": true,
+      "bounds_min": [
+        -0.029875657594365095,
+        -0.00035049791086121557,
+        -0.03349788121589771
+      ],
+      "bounds_max": [
+        0.02750026859472907,
+        0.07315000146627426,
+        0.03350000083446503
+      ],
+      "sha256": "4602619ed048740e6502e27707f58f6a41c84655e8a20e4f6a431ccda5b3f982",
+      "size_bytes": 5996684
+    },
+    {
+      "file": "left_thigh_roll_Link.STL",
+      "link": "left_thigh_roll_Link",
+      "triangles": 5302,
+      "triangles_cad": 5302,
+      "simplified": false,
+      "bounds_min": [
+        -0.03511800989508629,
+        -0.02263255976140499,
+        -0.05349999666213989
+      ],
+      "bounds_max": [
+        0.024939386174082756,
+        0.03099999949336052,
+        0.035661399364471436
+      ],
+      "sha256": "447b5fb3d80ef9fe406949c34ecdad2e3d865d1188a895a6f738e339e93e7393",
+      "size_bytes": 265184
+    },
+    {
+      "file": "left_thigh_yaw_Link.STL",
+      "link": "left_thigh_yaw_Link",
+      "triangles": 119926,
+      "triangles_cad": 240436,
+      "simplified": true,
+      "bounds_min": [
+        -0.034581199288368225,
+        -0.0270000373238456,
+        -0.1388670109861941
+      ],
+      "bounds_max": [
+        0.04275960102677345,
+        0.0420053433292549,
+        0.004800001646584604
+      ],
+      "sha256": "09907924c617ee0747353feb89c4e291f870102deaa60ee12afb4c0ab3cf58f8",
+      "size_bytes": 5996384
+    },
+    {
+      "file": "left_knee_Link.STL",
+      "link": "left_knee_Link",
+      "triangles": 119803,
+      "triangles_cad": 670558,
+      "simplified": true,
+      "bounds_min": [
+        -0.04216431960561007,
+        -0.05182619681784069,
+        -0.18710092998271555
+      ],
+      "bounds_max": [
+        0.0366921591023557,
+        0.00885179023842752,
+        0.03376752964434659
+      ],
+      "sha256": "52c36889ee827d7fb8c0f2e4575456b1656395c3c072d035629bc19905352782",
+      "size_bytes": 5990234
+    },
+    {
+      "file": "left_ankle_pitch_link.STL",
+      "link": "left_ankle_pitch_link",
+      "triangles": 576,
+      "triangles_cad": 576,
+      "simplified": false,
+      "bounds_min": [
+        -0.015002306550741196,
+        -0.014999998733401299,
+        -0.005500000435858965
+      ],
+      "bounds_max": [
+        0.014997693710029125,
+        0.015000000596046448,
+        0.005500003229826689
+      ],
+      "sha256": "b50e476ad042cf0491957a2c67bdf71ff170c2e003e6068e09c7e4548fc33bea",
+      "size_bytes": 28884
+    },
+    {
+      "file": "left_ankle_roll_Link.STL",
+      "link": "left_ankle_roll_Link",
+      "triangles": 11002,
+      "triangles_cad": 11002,
+      "simplified": false,
+      "bounds_min": [
+        -0.07768473029136658,
+        -0.029950203374028206,
+        -0.04286299645900726
+      ],
+      "bounds_max": [
+        0.09231500327587128,
+        0.029950201511383057,
+        0.008975795470178127
+      ],
+      "sha256": "7b120f67d2fb3e7307a9993999d7170c75e1a4e70c2aec8360a4bf03f46fed9a",
+      "size_bytes": 550184
+    },
+    {
+      "file": "right_thigh_pitch_Link.STL",
+      "link": "right_thigh_pitch_Link",
+      "triangles": 119973,
+      "triangles_cad": 167732,
+      "simplified": true,
+      "bounds_min": [
+        -0.029887399374113475,
+        -0.07315000146627426,
+        -0.03349685387610769
+      ],
+      "bounds_max": [
+        0.027500268252295394,
+        0.00035049715649685753,
+        0.03350000083446503
+      ],
+      "sha256": "afc0f01351d39fb7196d51824006fddcf708470f8b54090e813c6b8adb870d3e",
+      "size_bytes": 5998734
+    },
+    {
+      "file": "right_thigh_roll_Link.STL",
+      "link": "right_thigh_roll_Link",
+      "triangles": 5298,
+      "triangles_cad": 5298,
+      "simplified": false,
+      "bounds_min": [
+        -0.03511800989508629,
+        -0.03099999949336052,
+        -0.05349999666213989
+      ],
+      "bounds_max": [
+        0.024939386174082756,
+        0.02263255976140499,
+        0.035661399364471436
+      ],
+      "sha256": "f766a714877983dece0b37aaa1730e74a8f1096fbb7a38a17fea641bb7af1bfd",
+      "size_bytes": 264984
+    },
+    {
+      "file": "right_thigh_yaw_Link.STL",
+      "link": "right_thigh_yaw_Link",
+      "triangles": 119907,
+      "triangles_cad": 229992,
+      "simplified": true,
+      "bounds_min": [
+        -0.034581199288368225,
+        -0.042004310340044676,
+        -0.13909655373564042
+      ],
+      "bounds_max": [
+        0.04275960102677345,
+        0.027000000700354576,
+        0.004800011438693883
+      ],
+      "sha256": "f0a66bd4bcf98adce48d930526c0eecb687abcdcbc0b0dd95d27fdfa39dd36b7",
+      "size_bytes": 5995434
+    },
+    {
+      "file": "right_knee_Link.STL",
+      "link": "right_knee_Link",
+      "triangles": 119811,
+      "triangles_cad": 633236,
+      "simplified": true,
+      "bounds_min": [
+        -0.042203457777841465,
+        -0.009121604551558433,
+        -0.18686233092014118
+      ],
+      "bounds_max": [
+        0.034097987795814674,
+        0.051756675171051265,
+        0.03317561386384555
+      ],
+      "sha256": "694c95f23957ff9b074d6e1a7c50083f0414afb4be8e4d9b8fe3a6d8d1255ae1",
+      "size_bytes": 5990634
+    },
+    {
+      "file": "right_ankle_pitch_Link.STL",
+      "link": "right_ankle_pitch_Link",
+      "triangles": 576,
+      "triangles_cad": 576,
+      "simplified": false,
+      "bounds_min": [
+        -0.015002306550741196,
+        -0.015000000596046448,
+        -0.005500000435858965
+      ],
+      "bounds_max": [
+        0.014997693710029125,
+        0.014999998733401299,
+        0.005500003229826689
+      ],
+      "sha256": "088dfcf0a9e4f00e1acc06bd1d9f1395012ceaf342935689b874ca9b50e94c8f",
+      "size_bytes": 28884
+    },
+    {
+      "file": "right_ankle_roll_Link.STL",
+      "link": "right_ankle_roll_Link",
+      "triangles": 10992,
+      "triangles_cad": 10992,
+      "simplified": false,
+      "bounds_min": [
+        -0.07768473029136658,
+        -0.029950201511383057,
+        -0.04286299645900726
+      ],
+      "bounds_max": [
+        0.09231500327587128,
+        0.029950203374028206,
+        0.008975795470178127
+      ],
+      "sha256": "620a18fe01e1177991eab5990dc67c6616d7283cde82f73c55f4a3517d314cd1",
+      "size_bytes": 549684
+    },
+    {
+      "file": "torso_Link.STL",
+      "link": "torso_Link",
+      "triangles": 119822,
+      "triangles_cad": 534304,
+      "simplified": true,
+      "bounds_min": [
+        -0.09550350540479327,
+        -0.13532848052484622,
+        -4.2596323004607166e-07
+      ],
+      "bounds_max": [
+        0.04587020048957712,
+        0.1352156328407664,
+        0.2040708065032959
+      ],
+      "sha256": "cdb111452fec4d852941ae4ee345868f9361b04d88769895518343b80ddf2bed",
+      "size_bytes": 5991184
+    },
+    {
+      "file": "left_arm_pitch_Link.STL",
+      "link": "left_arm_pitch_Link",
+      "triangles": 119932,
+      "triangles_cad": 239278,
+      "simplified": true,
+      "bounds_min": [
+        -0.033570273287775856,
+        -0.00018848068987390855,
+        -0.02677920088171959
+      ],
+      "bounds_max": [
+        0.021652439731706212,
+        0.07228792424332744,
+        0.046296726022515236
+      ],
+      "sha256": "a13a19997d5b1112b334fd9a4b9bf56760ef9e9efb1438c98c31f30da28c4127",
+      "size_bytes": 5996684
+    },
+    {
+      "file": "left_arm_roll_joint_Link.STL",
+      "link": "left_arm_roll_joint_Link",
+      "triangles": 5812,
+      "triangles_cad": 5812,
+      "simplified": false,
+      "bounds_min": [
+        -0.038299672305583954,
+        -0.020000001415610313,
+        -0.05560302734375
+      ],
+      "bounds_max": [
+        0.015800001099705696,
+        0.019999999552965164,
+        0.01745554618537426
+      ],
+      "sha256": "a8d9d32d49509480845481508791c977f935282495e381f07db179a9c4af9615",
+      "size_bytes": 290684
+    },
+    {
+      "file": "left_arm_yaw_Link.STL",
+      "link": "left_arm_yaw_Link",
+      "triangles": 119829,
+      "triangles_cad": 472472,
+      "simplified": true,
+      "bounds_min": [
+        -0.02964004599071668,
+        -0.02500000037252903,
+        -0.09988921458603157
+      ],
+      "bounds_max": [
+        0.0319123839773709,
+        0.03336490853034614,
+        0.004963252287182315
+      ],
+      "sha256": "03779ebffef7b8e97bbaf42d89108553e687961830bb84507e289dd9820dbde4",
+      "size_bytes": 5991534
+    },
+    {
+      "file": "left_elbow_pitch_Link.STL",
+      "link": "left_elbow_pitch_Link",
+      "triangles": 8842,
+      "triangles_cad": 8842,
+      "simplified": false,
+      "bounds_min": [
+        -0.017449280247092247,
+        -0.014700000174343586,
+        -0.031008780002593994
+      ],
+      "bounds_max": [
+        0.19725927710533142,
+        0.042647819966077805,
+        0.024798931553959846
+      ],
+      "sha256": "d6e131ab7467b90a25a347f2247981e8d722839dff4d50f2fb1bcddd9a74a55c",
+      "size_bytes": 442184
+    },
+    {
+      "file": "right_arm_pitch_Link.STL",
+      "link": "right_arm_pitch_Link",
+      "triangles": 119932,
+      "triangles_cad": 228716,
+      "simplified": true,
+      "bounds_min": [
+        -0.03368396166667926,
+        -0.07224041650405408,
+        -0.02677920088171959
+      ],
+      "bounds_max": [
+        0.021463183885426444,
+        5.728983632785549e-07,
+        0.04629628257912091
+      ],
+      "sha256": "a8615df7c0feabf4bf7fd03151b8ae4ccfa74f0c2f10a1d28c4c6ad48408ae4f",
+      "size_bytes": 5996684
+    },
+    {
+      "file": "right_arm_roll_Link.STL",
+      "link": "right_arm_roll_Link",
+      "triangles": 5754,
+      "triangles_cad": 5754,
+      "simplified": false,
+      "bounds_min": [
+        -0.038299672305583954,
+        -0.019999999552965164,
+        -0.05560302734375
+      ],
+      "bounds_max": [
+        0.015800001099705696,
+        0.020000001415610313,
+        0.01745554618537426
+      ],
+      "sha256": "41a727a37d7a5704edb315c09a1421ff2e55330d47accd907c12dc1ebd297ce5",
+      "size_bytes": 287784
+    },
+    {
+      "file": "right_arm_yaw_Link.STL",
+      "link": "right_arm_yaw_Link",
+      "triangles": 119819,
+      "triangles_cad": 451688,
+      "simplified": true,
+      "bounds_min": [
+        -0.029193016755954607,
+        -0.033178344699755086,
+        -0.09987412073225277
+      ],
+      "bounds_max": [
+        0.029240598924231406,
+        0.026154907036848418,
+        0.0051955225954188064
+      ],
+      "sha256": "26a354de6394b66f862fe05e38bf9c7aa696c6d8ed33867fdc134f25f2a9db19",
+      "size_bytes": 5991034
+    },
+    {
+      "file": "right_elbow_pitch_Link.STL",
+      "link": "right_elbow_pitch_Link",
+      "triangles": 8854,
+      "triangles_cad": 8854,
+      "simplified": false,
+      "bounds_min": [
+        -0.017449280247092247,
+        -0.042647819966077805,
+        -0.031008780002593994
+      ],
+      "bounds_max": [
+        0.19725927710533142,
+        0.014700000174343586,
+        0.024798931553959846
+      ],
+      "sha256": "68ee71d154df0822d0bbc80975a2faaedd740bfe49439d84e890badd848adead",
+      "size_bytes": 442784
+    }
+  ],
+  "decimation": [
+    {
+      "link": "base_link",
+      "triangles_before": 593220,
+      "triangles_after": 119795,
+      "simplified": true,
+      "volume_before_m3": 0.0005336093946391409,
+      "volume_after_m3": 0.0005200384220728617,
+      "volume_relative_error": 0.025432409366511866
+    },
+    {
+      "link": "left_thigh_pitch_Link",
+      "triangles_before": 184070,
+      "triangles_after": 119932,
+      "simplified": true,
+      "volume_before_m3": 0.00016584076802974844,
+      "volume_after_m3": 0.0001654152371789358,
+      "volume_relative_error": 0.0025659001454714702
+    },
+    {
+      "link": "left_thigh_roll_Link",
+      "triangles_before": 5302,
+      "triangles_after": 5302,
+      "simplified": false
+    },
+    {
+      "link": "left_thigh_yaw_Link",
+      "triangles_before": 240436,
+      "triangles_after": 119926,
+      "simplified": true,
+      "volume_before_m3": 0.0002232776955450814,
+      "volume_after_m3": 0.00022237177103390511,
+      "volume_relative_error": 0.004057389203004292
+    },
+    {
+      "link": "left_knee_Link",
+      "triangles_before": 670558,
+      "triangles_after": 119803,
+      "simplified": true,
+      "volume_before_m3": 0.000420354039849521,
+      "volume_after_m3": 0.0004136675438065988,
+      "volume_relative_error": 0.015906819987541496
+    },
+    {
+      "link": "left_ankle_pitch_link",
+      "triangles_before": 576,
+      "triangles_after": 576,
+      "simplified": false
+    },
+    {
+      "link": "left_ankle_roll_Link",
+      "triangles_before": 11002,
+      "triangles_after": 11002,
+      "simplified": false
+    },
+    {
+      "link": "right_thigh_pitch_Link",
+      "triangles_before": 167732,
+      "triangles_after": 119973,
+      "simplified": true,
+      "volume_before_m3": 0.00016581095151726785,
+      "volume_after_m3": 0.00016535959289149554,
+      "volume_relative_error": 0.0027221279513935013
+    },
+    {
+      "link": "right_thigh_roll_Link",
+      "triangles_before": 5298,
+      "triangles_after": 5298,
+      "simplified": false
+    },
+    {
+      "link": "right_thigh_yaw_Link",
+      "triangles_before": 229992,
+      "triangles_after": 119907,
+      "simplified": true,
+      "volume_before_m3": 0.00022327152045194658,
+      "volume_after_m3": 0.00022199845954096168,
+      "volume_relative_error": 0.005701850860369333
+    },
+    {
+      "link": "right_knee_Link",
+      "triangles_before": 633236,
+      "triangles_after": 119811,
+      "simplified": true,
+      "volume_before_m3": 0.00042030754283411536,
+      "volume_after_m3": 0.0004124925238712495,
+      "volume_relative_error": 0.018593572958908976
+    },
+    {
+      "link": "right_ankle_pitch_Link",
+      "triangles_before": 576,
+      "triangles_after": 576,
+      "simplified": false
+    },
+    {
+      "link": "right_ankle_roll_Link",
+      "triangles_before": 10992,
+      "triangles_after": 10992,
+      "simplified": false
+    },
+    {
+      "link": "torso_Link",
+      "triangles_before": 534304,
+      "triangles_after": 119822,
+      "simplified": true,
+      "volume_before_m3": 0.001932876406525557,
+      "volume_after_m3": 0.0018756549266425047,
+      "volume_relative_error": 0.029604313907432254
+    },
+    {
+      "link": "left_arm_pitch_Link",
+      "triangles_before": 239278,
+      "triangles_after": 119932,
+      "simplified": true,
+      "volume_before_m3": 0.0001387173258390963,
+      "volume_after_m3": 0.00013858329985335987,
+      "volume_relative_error": 0.000966180575683013
+    },
+    {
+      "link": "left_arm_roll_joint_Link",
+      "triangles_before": 5812,
+      "triangles_after": 5812,
+      "simplified": false
+    },
+    {
+      "link": "left_arm_yaw_Link",
+      "triangles_before": 472472,
+      "triangles_after": 119829,
+      "simplified": true,
+      "volume_before_m3": 0.000181109329834265,
+      "volume_after_m3": 0.00018140650134298463,
+      "volume_relative_error": 0.0016408404193840591
+    },
+    {
+      "link": "left_elbow_pitch_Link",
+      "triangles_before": 8842,
+      "triangles_after": 8842,
+      "simplified": false
+    },
+    {
+      "link": "right_arm_pitch_Link",
+      "triangles_before": 228716,
+      "triangles_after": 119932,
+      "simplified": true,
+      "volume_before_m3": 0.00013871513926725138,
+      "volume_after_m3": 0.0001384775809350891,
+      "volume_relative_error": 0.001712562402468578
+    },
+    {
+      "link": "right_arm_roll_Link",
+      "triangles_before": 5754,
+      "triangles_after": 5754,
+      "simplified": false
+    },
+    {
+      "link": "right_arm_yaw_Link",
+      "triangles_before": 451688,
+      "triangles_after": 119819,
+      "simplified": true,
+      "volume_before_m3": 0.0001810856301622276,
+      "volume_after_m3": 0.00017783813565847104,
+      "volume_relative_error": 0.017933474350489583
+    },
+    {
+      "link": "right_elbow_pitch_Link",
+      "triangles_before": 8854,
+      "triangles_after": 8854,
+      "simplified": false
+    }
+  ],
+  "added_parts": [
+    {
+      "part": "torso^Roborigo-1/腰部板块-1",
+      "target_link": "torso_Link",
+      "mass_kg": 0.0578
+    },
+    {
+      "part": "R_hip-ankle^Roborigo-1/髋部电机固定盘整体-1",
+      "target_link": "base_link",
+      "mass_kg": 0.012871229221093254
+    },
+    {
+      "part": "镜向R_hip-ankle^Roborigo-2/镜向髋部电机固定盘整体-1",
+      "target_link": "base_link",
+      "mass_kg": 0.012871229221093298
+    }
+  ],
+  "post_edits": [
+    {
+      "date": "post-build manual edit",
+      "change": "mass/COM/inertia replaced with SolidWorks mass-property dialog values (\"by center of mass, aligned to the output coordinate system\", negative-tensor notation)",
+      "source": "inertia_template.md (22 blocks collected by the user in SolidWorks)",
+      "details": [
+        "every off-diagonal (ixy/ixz/iyz) sign was inverted versus the previous build: IMassProperty2.GetMomentOfInertia already returns the negative-tensor convention, so the extra negation in tensor_from_sw flipped the sign",
+        "links built from non-mirrored motor modules had inertia up to 2x too small (right_thigh_pitch +94%) because extraction ran with IncludeHiddenBodiesOrComponents=true; the dialog values fix this and make left/right symmetric",
+        "left/right_ankle_pitch print 0.000000 in the dialog (inertia below 1e-6), so their previous CAD values were kept - a zero-inertia link is not a valid URDF",
+        "tensor eigenvalues reproduce the SolidWorks principal moments within 1% for all 22 links"
+      ],
+      "report": "inertia_report.csv",
+      "files_touched": [
+        "urdf/Roborigo_v2_1.urdf",
+        "inertia_report.csv",
+        "evidence/inertia_apply.json"
+      ]
+    },
+    {
+      "date": "post-build manual edit",
+      "change": "both knees replaced with a second SolidWorks block: left 0.889734 -> 0.989512 kg, right 0.974811 -> 0.989512 kg; tensors now mirror-exact (P 0.000506 / 0.003577 / 0.003693)",
+      "source": "user-supplied SW mass-property blocks for left_knee_joint / right_knee_joint",
+      "report": "inertia_report.csv",
+      "files_touched": [
+        "urdf/Roborigo_v2_1.urdf",
+        "inertia_report.csv",
+        "README.md"
+      ]
+    },
+    {
+      "date": "post-build manual edit",
+      "change": "left_arm_pitch_Link replaced with a SW block: mass 0.250806 -> 0.254100 kg (now equal to the right side), COM (-0.003765, 0.038578, 0.001235), I = (1.16e-4, -1e-6, 0; -1e-6, 1.03e-4, 3e-6; 0, 3e-6, 1.03e-4) - mirror-consistent with right_arm_pitch_Link",
+      "source": "user-supplied SW mass-property block for left_arm_pitch_joint",
+      "report": "inertia_report.csv",
+      "files_touched": [
+        "urdf/Roborigo_v2_1.urdf",
+        "inertia_report.csv",
+        "README.md"
+      ]
+    },
+    {
+      "date": "post-build manual edit",
+      "change": "left_arm_yaw_Link replaced with a SW block: mass 0.405289 -> 0.408100 kg, COM -> (0.037566, 0.009029, -0.043954), I = (3.93e-4, 1e-6, -2e-6; 1e-6, 3.87e-4, 19e-6; -2e-6, 19e-6, 1.37e-4)",
+      "source": "user-supplied SW mass-property block for left_arm_yaw_joint, applied to the v2.2 copy",
+      "flag": "COM X differs by +37.7 mm from the mirror of right_arm_yaw_Link while mass and inertia match it exactly; kept as supplied, revert copy at _build/v21/v22_before_armyaw.urdf",
+      "files_touched": [
+        "urdf/Roborigo_v2_1.urdf",
+        "inertia_report.csv",
+        "README.md"
+      ]
+    },
+    {
+      "date": "post-build manual edit",
+      "change": "left_arm_yaw_Link COM corrected to (-0.000104, 0.002446, -0.043954): the +37.6 mm X offset in the collected block came from the exporter rebuilding its coordinate systems, not from a design change; mass 0.408100 kg and the mirrored tensor are kept",
+      "reason": "both arm-yaw CS appear displaced by 38.25 mm (left) / 38.24 mm (right) with unchanged mass and inertia about the COM, i.e. the parts did not move; confirmed by the user as a coordinate-system rebuild",
+      "files_touched": [
+        "urdf/Roborigo_v2_1.urdf",
+        "inertia_report.csv",
+        "README.md"
+      ]
+    },
+    {
+      "date": "post-build manual edit",
+      "change": "left_arm_roll_joint_Link mass 0.034319 -> 0.034800 kg so it matches right_arm_roll_Link; COM and inertia were already identical",
+      "reason": "the mirrored part carries 1000 kg/m^3 while the source part has a 1014.018 kg/m^3 mass override (0.034800 kg); synced to the override value so the mirror pair is identical",
+      "files_touched": [
+        "urdf/Roborigo_v2_1.urdf",
+        "inertia_report.csv",
+        "README.md"
+      ]
+    }
+  ]
+}

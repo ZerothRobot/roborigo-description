@@ -1,0 +1,415 @@
+{
+  "engine": "MuJoCo 4.1.0",
+  "delivered": {
+    "nbody": 22,
+    "njnt": 21,
+    "nq": 21,
+    "nmesh": 22,
+    "ngeom": 22,
+    "max_mesh_faces": 119973,
+    "total_mass_kg": 8.154811
+  },
+  "floating_root": {
+    "nbody": 23,
+    "njnt": 22,
+    "nq": 28,
+    "nv": 27,
+    "total_mass_kg": 9.291227
+  },
+  "inertia": [
+    {
+      "body": "base_link",
+      "mass_model": 1.136417,
+      "mass_urdf": 1.136417,
+      "principal_inertia_model": [
+        0.0012960000000000005,
+        0.001375338856069923,
+        0.0019386611439300785
+      ],
+      "principal_inertia_urdf": [
+        0.0012960000000000003,
+        0.0013753388560699227,
+        0.0019386611439300779
+      ]
+    },
+    {
+      "body": "left_thigh_pitch_Link",
+      "mass_model": 0.411198,
+      "mass_urdf": 0.411198,
+      "principal_inertia_model": [
+        0.0001783431457505077,
+        0.00018965685424949242,
+        0.000201
+      ],
+      "principal_inertia_urdf": [
+        0.00017834314575050763,
+        0.00018965685424949237,
+        0.000201
+      ]
+    },
+    {
+      "body": "left_thigh_roll_Link",
+      "mass_model": 0.056604,
+      "mass_urdf": 0.056604,
+      "principal_inertia_model": [
+        1.5398529491264562e-05,
+        3.9e-05,
+        4.2601470508735455e-05
+      ],
+      "principal_inertia_urdf": [
+        1.5398529491264555e-05,
+        3.9e-05,
+        4.260147050873545e-05
+      ]
+    },
+    {
+      "body": "left_thigh_yaw_Link",
+      "mass_model": 0.335355,
+      "mass_urdf": 0.335355,
+      "principal_inertia_model": [
+        0.00014727662022248983,
+        0.0004458572982504168,
+        0.00047086608152709363
+      ],
+      "principal_inertia_urdf": [
+        0.00014727662022248977,
+        0.0004458572982504167,
+        0.0004708660815270933
+      ]
+    },
+    {
+      "body": "left_knee_Link",
+      "mass_model": 0.989512,
+      "mass_urdf": 0.989512,
+      "principal_inertia_model": [
+        0.0005059983125276375,
+        0.003577251645860998,
+        0.0036937500416113797
+      ],
+      "principal_inertia_urdf": [
+        0.0005059983125276368,
+        0.003577251645860991,
+        0.003693750041611374
+      ]
+    },
+    {
+      "body": "left_ankle_pitch_link",
+      "mass_model": 0.004815,
+      "mass_urdf": 0.004815,
+      "principal_inertia_model": [
+        2.659807772333854e-07,
+        2.659807835329159e-07,
+        4.5645185029469867e-07
+      ],
+      "principal_inertia_urdf": [
+        2.6598077723338544e-07,
+        2.6598078353291595e-07,
+        4.5645185029469883e-07
+      ]
+    },
+    {
+      "body": "left_ankle_roll_Link",
+      "mass_model": 0.164957,
+      "mass_urdf": 0.164957,
+      "principal_inertia_model": [
+        4.6911688335512645e-05,
+        0.0003159999999999999,
+        0.0003300883116644872
+      ],
+      "principal_inertia_urdf": [
+        4.6911688335512665e-05,
+        0.0003159999999999998,
+        0.00033008831166448727
+      ]
+    },
+    {
+      "body": "right_thigh_pitch_Link",
+      "mass_model": 0.411198,
+      "mass_urdf": 0.411198,
+      "principal_inertia_model": [
+        0.0001783431457505077,
+        0.00018965685424949242,
+        0.000201
+      ],
+      "principal_inertia_urdf": [
+        0.00017834314575050763,
+        0.00018965685424949237,
+        0.000201
+      ]
+    },
+    {
+      "body": "right_thigh_roll_Link",
+      "mass_model": 0.056604,
+      "mass_urdf": 0.056604,
+      "principal_inertia_model": [
+        1.5398529491264562e-05,
+        3.9e-05,
+        4.2601470508735455e-05
+      ],
+      "principal_inertia_urdf": [
+        1.5398529491264555e-05,
+        3.9e-05,
+        4.260147050873545e-05
+      ]
+    },
+    {
+      "body": "right_thigh_yaw_Link",
+      "mass_model": 0.335355,
+      "mass_urdf": 0.335355,
+      "principal_inertia_model": [
+        0.00014727662022248983,
+        0.0004458572982504168,
+        0.00047086608152709363
+      ],
+      "principal_inertia_urdf": [
+        0.00014727662022248977,
+        0.0004458572982504167,
+        0.0004708660815270933
+      ]
+    },
+    {
+      "body": "right_knee_Link",
+      "mass_model": 0.989512,
+      "mass_urdf": 0.989512,
+      "principal_inertia_model": [
+        0.0005059983125276375,
+        0.003577251645860998,
+        0.0036937500416113797
+      ],
+      "principal_inertia_urdf": [
+        0.0005059983125276368,
+        0.003577251645860991,
+        0.003693750041611374
+      ]
+    },
+    {
+      "body": "right_ankle_pitch_Link",
+      "mass_model": 0.004815,
+      "mass_urdf": 0.004815,
+      "principal_inertia_model": [
+        2.6598077723338544e-07,
+        2.65980783532916e-07,
+        4.5645185029469867e-07
+      ],
+      "principal_inertia_urdf": [
+        2.659807772333854e-07,
+        2.6598078353291606e-07,
+        4.5645185029469867e-07
+      ]
+    },
+    {
+      "body": "right_ankle_roll_Link",
+      "mass_model": 0.164957,
+      "mass_urdf": 0.164957,
+      "principal_inertia_model": [
+        4.6911688335512645e-05,
+        0.0003159999999999999,
+        0.0003300883116644872
+      ],
+      "principal_inertia_urdf": [
+        4.6911688335512665e-05,
+        0.0003159999999999998,
+        0.00033008831166448727
+      ]
+    },
+    {
+      "body": "torso_Link",
+      "mass_model": 2.529075,
+      "mass_urdf": 2.529075,
+      "principal_inertia_model": [
+        0.007208947617650077,
+        0.012100851214613085,
+        0.014938201167736854
+      ],
+      "principal_inertia_urdf": [
+        0.007208947617650075,
+        0.012100851214613077,
+        0.014938201167736847
+      ]
+    },
+    {
+      "body": "left_arm_pitch_Link",
+      "mass_model": 0.2541,
+      "mass_urdf": 0.2541,
+      "principal_inertia_model": [
+        9.996864899262164e-05,
+        0.00010595065805509238,
+        0.00011608069295228603
+      ],
+      "principal_inertia_urdf": [
+        9.996864899262164e-05,
+        0.00010595065805509235,
+        0.000116080692952286
+      ]
+    },
+    {
+      "body": "left_arm_roll_joint_Link",
+      "mass_model": 0.034319,
+      "mass_urdf": 0.034319,
+      "principal_inertia_model": [
+        8.169048105154697e-06,
+        1.9830951894845297e-05,
+        2e-05
+      ],
+      "principal_inertia_urdf": [
+        8.169048105154692e-06,
+        1.98309518948453e-05,
+        1.9999999999999988e-05
+      ]
+    },
+    {
+      "body": "left_arm_yaw_Link",
+      "mass_model": 0.405289,
+      "mass_urdf": 0.405289,
+      "principal_inertia_model": [
+        0.0001335372931013639,
+        0.00038444305981529025,
+        0.00039001964708334494
+      ],
+      "principal_inertia_urdf": [
+        0.000133537293101364,
+        0.00038444305981529057,
+        0.0003900196470833455
+      ]
+    },
+    {
+      "body": "left_elbow_pitch_Link",
+      "mass_model": 0.155073,
+      "mass_urdf": 0.155073,
+      "principal_inertia_model": [
+        4.8524624558618356e-05,
+        0.00046764974397697355,
+        0.0004728256314644071
+      ],
+      "principal_inertia_urdf": [
+        4.852462455861839e-05,
+        0.00046764974397697393,
+        0.0004728256314644076
+      ]
+    },
+    {
+      "body": "right_arm_pitch_Link",
+      "mass_model": 0.2541,
+      "mass_urdf": 0.2541,
+      "principal_inertia_model": [
+        9.99686489926217e-05,
+        0.00010595065805509242,
+        0.0001160806929522861
+      ],
+      "principal_inertia_urdf": [
+        9.996864899262164e-05,
+        0.00010595065805509235,
+        0.000116080692952286
+      ]
+    },
+    {
+      "body": "right_arm_roll_Link",
+      "mass_model": 0.0348,
+      "mass_urdf": 0.0348,
+      "principal_inertia_model": [
+        8.169048105154697e-06,
+        1.9830951894845297e-05,
+        2e-05
+      ],
+      "principal_inertia_urdf": [
+        8.169048105154692e-06,
+        1.98309518948453e-05,
+        1.9999999999999988e-05
+      ]
+    },
+    {
+      "body": "right_arm_yaw_Link",
+      "mass_model": 0.4081,
+      "mass_urdf": 0.4081,
+      "principal_inertia_model": [
+        0.00013554760729629116,
+        0.00038828436045702195,
+        0.00039316803224668774
+      ],
+      "principal_inertia_urdf": [
+        0.00013554760729629105,
+        0.00038828436045702173,
+        0.00039316803224668736
+      ]
+    },
+    {
+      "body": "right_elbow_pitch_Link",
+      "mass_model": 0.155073,
+      "mass_urdf": 0.155073,
+      "principal_inertia_model": [
+        4.8524624558618356e-05,
+        0.00046764974397697355,
+        0.0004728256314644071
+      ],
+      "principal_inertia_urdf": [
+        4.852462455861839e-05,
+        0.00046764974397697393,
+        0.0004728256314644076
+      ]
+    }
+  ],
+  "max_mass_error_kg": 0.0,
+  "max_principal_inertia_relative_error": 1.8785499359020464e-15,
+  "mass_matrix": [
+    {
+      "pose": 0,
+      "min_eigen": 0.00014774139607569994,
+      "condition": 63070.583412823944
+    },
+    {
+      "pose": 1,
+      "min_eigen": 0.00011475636156988633,
+      "condition": 81356.7909827578
+    },
+    {
+      "pose": 2,
+      "min_eigen": 0.00011987273689337073,
+      "condition": 78237.11952197408
+    },
+    {
+      "pose": 3,
+      "min_eigen": 0.00011281094701727841,
+      "condition": 82687.29605723447
+    },
+    {
+      "pose": 4,
+      "min_eigen": 0.0001339978589927064,
+      "condition": 69669.08888977724
+    },
+    {
+      "pose": 5,
+      "min_eigen": 0.00010359336437739198,
+      "condition": 90245.25689620893
+    },
+    {
+      "pose": 6,
+      "min_eigen": 0.0001136363495287213,
+      "condition": 82317.1916773535
+    },
+    {
+      "pose": 7,
+      "min_eigen": 6.956072169197439e-05,
+      "condition": 134337.46454882587
+    },
+    {
+      "pose": 8,
+      "min_eigen": 0.000115217868449029,
+      "condition": 81046.53727979875
+    },
+    {
+      "pose": 9,
+      "min_eigen": 0.00011668869524596916,
+      "condition": 80054.61994580604
+    },
+    {
+      "pose": 10,
+      "min_eigen": 0.0001438492568863735,
+      "condition": 65175.83774138265
+    }
+  ],
+  "passive_steps": {
+    "qpos_finite": true,
+    "time": 0.5000000000000003
+  },
+  "status": "PASS"
+}

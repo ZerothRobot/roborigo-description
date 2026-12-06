@@ -1,0 +1,22 @@
+﻿SW joint,URDF joint,axis,lower rad,upper rad,effort Nm,velocity rad/s,damping,friction
+joint_3,left_thigh_pitch_joint,0 1 0,-1.5708,0.7854,25,24,0.0432,0.51
+joint_2,left_thigh_roll_joint,1 0 0,-0.3491,0.7854,25,24,0.0432,0.51
+joint_1,left_thigh_yaw_joint,0 0 1,-0.7854,0.7854,10,24,0.0306,0.146
+joint_4,left_knee_joint,0 1 0,0,1.2217,25,24,0.0432,0.51
+joint_5,left_ankle_pitch_joint,0 1 0,-0.4363,0.4363,10,12,0.0306,0.146
+joint_6,left_ankle_roll_joint,1 0 0,-0.4363,0.4363,10,12,0.0306,0.146
+joint_9,right_thigh_pitch_joint,0 -1 0,-0.7854,1.5708,25,24,0.0432,0.51
+joint_8,right_thigh_roll_joint,1 0 0,-0.7854,0.3491,25,24,0.0432,0.51
+joint_7,right_thigh_yaw_joint,0 0 1,-0.7854,0.7854,10,24,0.0306,0.146
+joint_10,right_knee_joint,0 -1 0,-1.2217,0,25,24,0.0432,0.51
+joint_11,right_ankle_pitch_joint,0 -1 0,-0.4363,0.4363,10,12,0.0306,0.146
+joint_12,right_ankle_roll_joint,1 0 0,-0.4363,0.4363,10,12,0.0306,0.146
+joint_13,torso_joint,0 0 1,-0.7854,0.7854,10,24,0.0306,0.146
+joint_14,left_arm_pitch_joint,0 1 0,-2.3562,0.7854,10,24,0.0306,0.146
+joint_15,left_arm_roll_joint,1 0 0,0,2.3562,10,24,0.0306,0.146
+joint_16,left_arm_yaw_joint,0 0 1,-0.7854,0.7854,10,24,0.0306,0.146
+joint_17,left_elbow_pitch_joint,0 -1 0,0,1.5708,10,24,0.0306,0.146
+joint_19,right_arm_pitch_joint,0 -1 0,-0.7854,2.3562,10,24,0.0306,0.146
+joint_20,right_arm_roll_joint,1 0 0,-2.3562,0,10,24,0.0306,0.146
+joint_21,right_arm_yaw_joint,0 0 1,-0.7854,0.7854,10,24,0.0306,0.146
+joint_22,right_elbow_pitch_joint,0 1 0,-1.5708,0,10,24,0.0306,0.146
